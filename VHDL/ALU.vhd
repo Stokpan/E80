@@ -51,7 +51,7 @@ BEGIN
 	-- Adder / Subtractor
 	-------------------------------------------------------------------
 	AdderB <= B WHEN isDCR NOR isINR ELSE x"01";
-	Adder : ENTITY work.FA8 PORT MAP (
+	AddSub : ENTITY work.Adder PORT MAP (
 		A,
 		AdderB,
 		isSUB OR isDCR, -- 1 = subtraction (includes CMP)

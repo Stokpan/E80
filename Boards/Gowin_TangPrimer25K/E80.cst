@@ -25,42 +25,24 @@
 
 # Onboard 50 MHz crystal oscillator (frequency specified at Board.vhd).
 IO_LOC "BoardCLK" E2;
-IO_PORT "BoardCLK" IO_TYPE=LVCMOS33;
 
-# Control buttons - active high with 10kΩ pull-down resistors
-# If you're using a 5-button joystick, connect its COMmon port to a VDD pin
-IO_LOC "LeftButton" G1;
-IO_PORT "LeftButton" IO_TYPE=LVCMOS33;
-IO_LOC "RightButton" K4;
-IO_PORT "RightButton" IO_TYPE=LVCMOS33;
-IO_LOC "PauseButton" L1;
-IO_PORT "PauseButton" IO_TYPE=LVCMOS33;
-IO_LOC "ResetButton" K2;
-IO_PORT "ResetButton" IO_TYPE=LVCMOS33;
-
-# 8-bit DIP switch - active high with 10kΩ pull-down resistors
-IO_LOC "DIPinput[7]" H2;
-IO_PORT "DIPinput[7]" IO_TYPE=LVCMOS33;
-IO_LOC "DIPinput[6]" J7;
-IO_PORT "DIPinput[6]" IO_TYPE=LVCMOS33;
-IO_LOC "DIPinput[5]" L8;
-IO_PORT "DIPinput[5]" IO_TYPE=LVCMOS33;
-IO_LOC "DIPinput[4]" K10;
-IO_PORT "DIPinput[4]" IO_TYPE=LVCMOS33;
-IO_LOC "DIPinput[3]" K9;
-IO_PORT "DIPinput[3]" IO_TYPE=LVCMOS33;
-IO_LOC "DIPinput[2]" K8;
-IO_PORT "DIPinput[2]" IO_TYPE=LVCMOS33;
-IO_LOC "DIPinput[1]" F6;
-IO_PORT "DIPinput[1]" IO_TYPE=LVCMOS33;
-IO_LOC "DIPinput[0]" J10;
-IO_PORT "DIPinput[0]" IO_TYPE=LVCMOS33;
+# Control buttons and 8-bit DIP switch input
+# Active high with 10kΩ pull-down resistors, wire to a VDD pin
+IO_LOC "LeftButton" G1; IO_PORT "LeftButton" IO_TYPE=LVCMOS33;
+IO_LOC "RightButton" K4; IO_PORT "RightButton" IO_TYPE=LVCMOS33;
+IO_LOC "PauseButton" L1; IO_PORT "PauseButton" IO_TYPE=LVCMOS33;
+IO_LOC "ResetButton" K2; IO_PORT "ResetButton" IO_TYPE=LVCMOS33;
+IO_LOC "DIPinput[7]" H2; IO_PORT "DIPinput[7]" IO_TYPE=LVCMOS33;
+IO_LOC "DIPinput[6]" J7; IO_PORT "DIPinput[6]" IO_TYPE=LVCMOS33;
+IO_LOC "DIPinput[5]" L8; IO_PORT "DIPinput[5]" IO_TYPE=LVCMOS33;
+IO_LOC "DIPinput[4]" K10; IO_PORT "DIPinput[4]" IO_TYPE=LVCMOS33;
+IO_LOC "DIPinput[3]" K9; IO_PORT "DIPinput[3]" IO_TYPE=LVCMOS33;
+IO_LOC "DIPinput[2]" K8; IO_PORT "DIPinput[2]" IO_TYPE=LVCMOS33;
+IO_LOC "DIPinput[1]" F6; IO_PORT "DIPinput[1]" IO_TYPE=LVCMOS33;
+IO_LOC "DIPinput[0]" J10; IO_PORT "DIPinput[0]" IO_TYPE=LVCMOS33;
 
 # Output to 4 in 1 MAX7219 4x8x8 LED module
-# Connect the module's VCC pin to the board's 5V top header pin #11
-IO_LOC "MAX7219DIN" A1;
-IO_PORT "MAX7219DIN" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "MAX7219CS" F1;
-IO_PORT "MAX7219CS" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "MAX7219CLK" C2;
-IO_PORT "MAX7219CLK" IO_TYPE=LVCMOS33 DRIVE=8;
+# Wire the module's VCC pin to the board's 5V top header pin #11
+IO_LOC "MAX7219DIN" A1; IO_PORT "MAX7219DIN" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "MAX7219CS" F1; IO_PORT "MAX7219CS" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "MAX7219CLK" C2; IO_PORT "MAX7219CLK" IO_TYPE=LVCMOS33 DRIVE=8;

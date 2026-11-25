@@ -36,7 +36,7 @@
                 </dynamic_texts>
                 <texts_groups/>
             </element>
-            <element freezeLabel="false" type="embed://import/DFF8.elmt" prefix="" y="410" z="10" orientation="0" x="220" uuid="{92bd5e34-59e2-420d-a00e-8cd11afd54a0}">
+            <element freezeLabel="false" type="embed://import/DFF.elmt" prefix="" y="410" z="10" orientation="0" x="220" uuid="{92bd5e34-59e2-420d-a00e-8cd11afd54a0}">
                 <terminals>
                     <terminal y="-20" id="1" orientation="3" x="-20"/>
                     <terminal y="-20" id="2" orientation="1" x="20"/>
@@ -67,10 +67,10 @@
             <conductor num="" cable="" y="0" terminalname1="" element1_label="" bus="" bicolor="false" onetextperfolio="0" freezeLabel="false" dash-size="2" displaytext="1" terminalname2="" element2_label="" text_color="#000000" horizrotatetext="0" conductor_section="" element2="{fc3bc80c-25d7-42d2-a68a-a03b9f25a058}" element1_name="IO south" numsize="9" vertical-alignment="AlignRight" terminal1="{ce6cb9f7-0dd0-43a4-b269-bc9bde52163f}" conductor_color="" function="" x="0" vertirotatetext="270" terminal2="{795754da-f5a8-4de6-a92f-21264978162d}" element2_name="SimpleALU" formula="" tension_protocol="" color2="#000000" horizontal-alignment="AlignBottom" type="multi" element1="{9e8048c4-2c6f-400c-9b29-189f89f9279f}" condsize="2">
                 <sequentialNumbers/>
             </conductor>
-            <conductor num="" cable="" y="0" terminalname1="" element1_label="" bus="" bicolor="false" onetextperfolio="0" freezeLabel="false" dash-size="2" displaytext="1" terminalname2="" element2_label="" text_color="#000000" horizrotatetext="0" conductor_section="" element2="{fc3bc80c-25d7-42d2-a68a-a03b9f25a058}" element1_name="DFF8" numsize="9" vertical-alignment="AlignRight" terminal1="{680a02cd-9274-45e8-b4e8-850b87591f2e}" conductor_color="" function="" x="0" vertirotatetext="270" terminal2="{a016baac-f3a7-408f-be2a-7274bd6cd954}" element2_name="SimpleALU" formula="" tension_protocol="" color2="#000000" horizontal-alignment="AlignBottom" type="multi" element1="{92bd5e34-59e2-420d-a00e-8cd11afd54a0}" condsize="2">
+            <conductor num="" cable="" y="0" terminalname1="" element1_label="" bus="" bicolor="false" onetextperfolio="0" freezeLabel="false" dash-size="2" displaytext="1" terminalname2="" element2_label="" text_color="#000000" horizrotatetext="0" conductor_section="" element2="{fc3bc80c-25d7-42d2-a68a-a03b9f25a058}" element1_name="DFF" numsize="9" vertical-alignment="AlignRight" terminal1="{680a02cd-9274-45e8-b4e8-850b87591f2e}" conductor_color="" function="" x="0" vertirotatetext="270" terminal2="{a016baac-f3a7-408f-be2a-7274bd6cd954}" element2_name="SimpleALU" formula="" tension_protocol="" color2="#000000" horizontal-alignment="AlignBottom" type="multi" element1="{92bd5e34-59e2-420d-a00e-8cd11afd54a0}" condsize="2">
                 <sequentialNumbers/>
             </conductor>
-            <conductor num="" cable="" y="0" terminalname1="" element1_label="" bus="" bicolor="false" onetextperfolio="0" freezeLabel="false" dash-size="2" displaytext="1" terminalname2="" element2_label="" text_color="#000000" horizrotatetext="0" conductor_section="" element2="{92bd5e34-59e2-420d-a00e-8cd11afd54a0}" element1_name="SimpleALU" numsize="9" vertical-alignment="AlignRight" terminal1="{a420c4b9-da14-4126-a3f5-06c3c0f2c6da}" conductor_color="" function="" x="0" vertirotatetext="270" terminal2="{d423432d-dc8d-456d-bf07-a76415d3d4c9}" element2_name="DFF8" formula="" tension_protocol="" color2="#000000" horizontal-alignment="AlignBottom" type="multi" element1="{fc3bc80c-25d7-42d2-a68a-a03b9f25a058}" condsize="2">
+            <conductor num="" cable="" y="0" terminalname1="" element1_label="" bus="" bicolor="false" onetextperfolio="0" freezeLabel="false" dash-size="2" displaytext="1" terminalname2="" element2_label="" text_color="#000000" horizrotatetext="0" conductor_section="" element2="{92bd5e34-59e2-420d-a00e-8cd11afd54a0}" element1_name="SimpleALU" numsize="9" vertical-alignment="AlignRight" terminal1="{a420c4b9-da14-4126-a3f5-06c3c0f2c6da}" conductor_color="" function="" x="0" vertirotatetext="270" terminal2="{d423432d-dc8d-456d-bf07-a76415d3d4c9}" element2_name="DFF" formula="" tension_protocol="" color2="#000000" horizontal-alignment="AlignBottom" type="multi" element1="{fc3bc80c-25d7-42d2-a68a-a03b9f25a058}" condsize="2">
                 <segment length="6" orientation="vertical"/>
                 <segment length="-160" orientation="horizontal"/>
                 <segment length="-90" orientation="vertical"/>
@@ -4033,17 +4033,17 @@
                     </description>
                 </definition>
             </element>
-            <element name="DFF8.elmt">
+            <element name="DFF.elmt">
                 <definition hotspot_y="35" type="element" width="60" link_type="simple" height="70" version="0.100.0" hotspot_x="29">
                     <uuid uuid="{d6d0c9aa-5b97-4c32-a969-4b6343f2fd9f}"/>
                     <names>
-                        <name lang="en">DFF8</name>
+                        <name lang="en">DFF</name>
                     </names>
                     <elementInformations/>
                     <description>
                         <text color="#000000" rotation="0" y="-16" font="Times New Roman,9,-1,5,50,0,0,0,0,0,Κανονικά" x="-15" text="D"/>
                         <text color="#000000" rotation="0" y="24" font="Times New Roman,9,-1,5,50,0,0,0,0,0,Κανονικά" x="-15" text="CLK"/>
-                        <text color="#000000" rotation="0" y="3.89" font="Times New Roman,9,-1,5,75,0,0,0,0,0,Έντονα" x="-14.03" text="DFF8"/>
+                        <text color="#000000" rotation="0" y="3.89" font="Times New Roman,9,-1,5,75,0,0,0,0,0,Έντονα" x="-12" text="DFF"/>
                         <text color="#000000" rotation="0" y="-16" font="Times New Roman,9,-1,5,50,0,0,0,0,0,Κανονικά" x="6" text="Q"/>
                         <rect style="line-style:normal;line-weight:normal;filling:none;color:black" width="40" ry="0" y="-30" rx="0" height="60" antialias="false" x="-20"/>
                         <polygon x3="-20" style="line-style:normal;line-weight:normal;filling:none;color:black" y1="17" x2="-16" y3="23" antialias="false" y2="20" x1="-20"/>

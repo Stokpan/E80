@@ -185,7 +185,7 @@ BEGIN
 	-- to the popped data from the stack; for any other type of jump, it's set
 	-- to the direct Instr2 argument. Otherwise, it's increased by the current
 	-- instruction size.
-	PC_DFF : ENTITY work.DFF8 PORT MAP (CLK, PCnext, PC);
+	PC_DFF : ENTITY work.BasicDFF PORT MAP (CLK, PCnext, PC);
 	PCnext <=
 		x"00"  WHEN Reset         ELSE
 		PC     WHEN isHLT OR Halt ELSE -- HLT applies on the current cycle
@@ -201,5 +201,5 @@ BEGIN
 	Size <=
 		x"01" WHEN isHLT OR isNOP OR isRETURN OR isSHIFT OR isPUSH OR isPOP ELSE
 		x"02";
-	PC_Incrementor : ENTITY work.FA8 PORT MAP (PC, Size, '0', Adjacent);
+	PC_Incrementor : ENTITY work.Adder PORT MAP (PC, Size, '0', Adjacent);
 END;

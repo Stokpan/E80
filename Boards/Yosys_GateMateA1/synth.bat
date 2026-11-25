@@ -11,7 +11,7 @@ title E80 GateMate Synthesis Batch
 echo -----------------------------------------------------------------------
 echo                       E80 GateMate Synthesis Batch
 echo This will synthesize E80's VHDL code (including your assembled program)
-echo and then flash the output bitstream to the Olimex GateMateA1-EVB board.
+echo and program the output bitstream to the Olimex GateMateA1-EVB board.
 echo -----------------------------------------------------------------------
 
 setlocal
@@ -66,7 +66,7 @@ if %errorlevel% NEQ 0 (
 REM check if bitstream exists and size > 0, otherwise start compilation
 if exist "%TopUnit%.bit" for %%I in ("%TopUnit%.bit") do if %%~zI GTR 0 (
 	echo    Previous bitstream found.
-	goto :flashprompt
+	goto :prompt
 )
 
 REM Each step writes everything on its own log. If the step fails, Sc1 will
@@ -139,7 +139,7 @@ echo -------------------------------------------------------------------------- 
 if %errorlevel% NEQ 0 goto :error
 
 :openfpgaloader
-echo 5. FPGA Flashing (openfpgaloader)
+echo 5. FPGA Programming (openfpgaloader)
 set log=openfpgaloader.log
 set command=openfpgaloader -b olimex_gatemateevb %TopUnit%.bit
 copy NUL %log% > NUL
@@ -152,12 +152,12 @@ if %errorlevel%==0 (
 ) else (
 	echo    Failed! Is the board connected?
 )
-:flashprompt
-echo ** Hit [1] to recompile or [5] to reflash **
+:prompt
+echo ** Hit [1] to recompile or [5] to reload the bitstream **
 choice /C 15 /N > nul
 if %errorlevel%==1 goto :start
 if %errorlevel%==2 goto :openfpgaloader
-goto :flashprompt
+goto :prompt
 
 :error
 echo    Failed! Opening %log%

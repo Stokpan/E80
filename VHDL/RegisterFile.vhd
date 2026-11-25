@@ -36,7 +36,7 @@ BEGIN
 	b <= int(B_reg);
 	w <= int(W_reg);
 	DFF_Array: FOR i IN 0 TO 7 GENERATE
-		DFF8_inst : ENTITY work.DFF8 PORT MAP (CLK, Rnext(i), R(i));
+		DFF_inst : ENTITY work.BasicDFF PORT MAP (CLK, Rnext(i), R(i));
 		Rnext(i) <=
 			 Init(i) WHEN Reset ELSE
 			 -- Typically, a=w when trying to modify the FLAGS register,

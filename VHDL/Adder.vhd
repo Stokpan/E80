@@ -29,7 +29,7 @@ END;
 -----------------------------------------------------------------------
 LIBRARY ieee;
 USE ieee.std_logic_1164.ALL, work.support.ALL;
-ENTITY FA8 IS PORT (
+ENTITY Adder IS PORT (
 	A    : IN WORD;
 	B    : IN WORD;
 	Sub  : IN STD_LOGIC;   -- 0 = addition, 1 = subtraction
@@ -37,20 +37,19 @@ ENTITY FA8 IS PORT (
 	Cout : OUT STD_LOGIC;
 	V    : OUT STD_LOGIC   -- overflow
 ); END;
-ARCHITECTURE a1 OF FA8 IS
-	SIGNAL C : STD_LOGIC_VECTOR(8 DOWNTO 0); -- C(i) = CarryIn for bit i
+ARCHITECTURE a1 OF Adder IS
+	SIGNAL C : WORD; -- C(i) = CarryIn for bit i
 BEGIN
 	-- Sum = A+(B XOR Sub)+C(0) = A + B + 0     = A+B (if Sub=0)
 	--                            A + NOT B + 1 = A-B (if Sub=1)
 	C(0) <= Sub;
-	FA_Series : FOR i IN 0 TO 7 GENERATE
-		FA_inst: ENTITY work.FA PORT MAP (
-			A(i),
-			B(i) XOR Sub,
-			C(i),    -- Cin
-			Sum(i),
-			C(i+1)); -- Cout
-	END GENERATE;
-	Cout <= C(8);
-	V <= C(8) XOR C(7);
+	FA1: ENTITY work.FA PORT MAP (A(0), B(0) XOR Sub, C(0), Sum(0), C(1));
+	FA2: ENTITY work.FA PORT MAP (A(1), B(1) XOR Sub, C(1), Sum(1), C(2));
+	FA3: ENTITY work.FA PORT MAP (A(2), B(2) XOR Sub, C(2), Sum(2), C(3));
+	FA4: ENTITY work.FA PORT MAP (A(3), B(3) XOR Sub, C(3), Sum(3), C(4));
+	FA5: ENTITY work.FA PORT MAP (A(4), B(4) XOR Sub, C(4), Sum(4), C(5));
+	FA6: ENTITY work.FA PORT MAP (A(5), B(5) XOR Sub, C(5), Sum(5), C(6));
+	FA7: ENTITY work.FA PORT MAP (A(6), B(6) XOR Sub, C(6), Sum(6), C(7));
+	FA8: ENTITY work.FA PORT MAP (A(7), B(7) XOR Sub, C(7), Sum(7), Cout);
+	V <= Cout XOR C(7);
 END;
