@@ -37,6 +37,15 @@
 # | VDD | A8 | A7 | A6 | A5 | A4 | A3 | A2 | A1 | A0 |
 # +-----+----+----+----+----+----+----+----+----+----+
 #    1                                            19
+#
+# UEXT1 (3.3V level-shifted to BANK_EA, prefixed by IO_EA_)
+# eg. NET "signal" Loc = "IO_EA_A0"; # 3 (UEXT_TXD)
+# +-----+----+----+----+----+
+# | GND | B0 | ** | B2 | B3 |  ** connected with onboard 2.2kΩ pull-up to 3V3
+# +-----+----+----+----+----+
+# | 3V3 | A0 | ** | A2 | A3 |  ** connected with onboard 2.2kΩ pull-up to 3V3
+# +-----+----+----+----+----+
+#    1                   9
 
 ###################
 # Pin Assignments #
@@ -45,27 +54,26 @@
 # Onboard 10MHz crystal oscillator (frequency is specified at Board.vhd)
 NET "BoardCLK" Loc = "IO_SB_A8";
 
-# Control buttons - active high with 10kΩ pull-down resistors
-# If you're using a 5-button joystick, connect its COMmon port to a VDD pin
+# Control buttons and 8-bit DIP switch input
+# Active high with 10kΩ pull-down resistors, wire to a VDD pin
 # SCHMITT_TRIGGER enabled to prevent bouncing.
-NET "LeftButton"  Loc = "IO_EB_B3" | SCHMITT_TRIGGER=true;
-NET "RightButton" Loc = "IO_EB_B2" | SCHMITT_TRIGGER=true;
-NET "PauseButton" Loc = "IO_EB_B1" | SCHMITT_TRIGGER=true;
-NET "ResetButton" Loc = "IO_EB_B0" | SCHMITT_TRIGGER=true;
-
-# 8-bit DIP switch - active high with 10kΩ pull-down resistors
-NET "DIPinput[0]" Loc = "IO_EB_A7" | SCHMITT_TRIGGER=true;
-NET "DIPinput[1]" Loc = "IO_EB_A6" | SCHMITT_TRIGGER=true;
-NET "DIPinput[2]" Loc = "IO_EB_A5" | SCHMITT_TRIGGER=true;
-NET "DIPinput[3]" Loc = "IO_EB_A4" | SCHMITT_TRIGGER=true;
-NET "DIPinput[4]" Loc = "IO_EB_A3" | SCHMITT_TRIGGER=true;
-NET "DIPinput[5]" Loc = "IO_EB_A2" | SCHMITT_TRIGGER=true;
-NET "DIPinput[6]" Loc = "IO_EB_A1" | SCHMITT_TRIGGER=true;
-NET "DIPinput[7]" Loc = "IO_EB_A0" | SCHMITT_TRIGGER=true;
+NET "LeftButton"  Loc = "IO_EB_B8" | SCHMITT_TRIGGER=true;
+NET "RightButton" Loc = "IO_EB_B7" | SCHMITT_TRIGGER=true;
+NET "PauseButton" Loc = "IO_EB_B6" | SCHMITT_TRIGGER=true;
+NET "ResetButton" Loc = "IO_EB_B5" | SCHMITT_TRIGGER=true;
+NET "DIPinput[0]" Loc = "IO_EB_A8" | SCHMITT_TRIGGER=true;
+NET "DIPinput[1]" Loc = "IO_EB_A7" | SCHMITT_TRIGGER=true;
+NET "DIPinput[2]" Loc = "IO_EB_A6" | SCHMITT_TRIGGER=true;
+NET "DIPinput[3]" Loc = "IO_EB_A5" | SCHMITT_TRIGGER=true;
+NET "DIPinput[4]" Loc = "IO_EB_A4" | SCHMITT_TRIGGER=true;
+NET "DIPinput[5]" Loc = "IO_EB_A3" | SCHMITT_TRIGGER=true;
+NET "DIPinput[6]" Loc = "IO_EB_A2" | SCHMITT_TRIGGER=true;
+NET "DIPinput[7]" Loc = "IO_EB_A1" | SCHMITT_TRIGGER=true;
 
 # Output to 4 in 1 MAX7219 4x8x8 LED module
-# Connect the module's VCC pin to a 5V supply pin
-# For testing purposes you can use UEXT1 #1 3V3 pin.
-NET "MAX7219DIN" Loc = "IO_NB_B0";
-NET "MAX7219CS"  Loc = "IO_NB_B1";
-NET "MAX7219CLK" Loc = "IO_NB_B2";
+# The module needs a 5V supply; the board does offer a 5V port in the bottom
+# right, but you must solder a pin to it. For testing purposes you can use
+# UEXT1 #1 3V3 pin and use nearby ones (except for A1/B1) for the rest.
+NET "MAX7219DIN" Loc = "IO_EA_A0";
+NET "MAX7219CS"  Loc = "IO_EA_B0";
+NET "MAX7219CLK" Loc = "IO_EA_B2";

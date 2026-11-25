@@ -53,25 +53,23 @@
 # Onboard 50 MHz crystal oscillator (frequency specified at Board.vhd)
 set_location_assignment PIN_24 -to BoardCLK
 
-# Control buttons - active high with 10kΩ pull-down resistors
-# If you're using a 5-button joystick, connect its COMmon port to a 3V3 pin
-set_location_assignment PIN_50 -to LeftButton
-set_location_assignment PIN_46 -to RightButton
-set_location_assignment PIN_43 -to PauseButton
-set_location_assignment PIN_39 -to ResetButton
-
-# 8-bit DIP switch - active high with 10kΩ pull-down resistors
-set_location_assignment PIN_71 -to DIPinput[0]
-set_location_assignment PIN_69 -to DIPinput[1]
-set_location_assignment PIN_67 -to DIPinput[2]
-set_location_assignment PIN_65 -to DIPinput[3]
-set_location_assignment PIN_60 -to DIPinput[4]
-set_location_assignment PIN_58 -to DIPinput[5]
-set_location_assignment PIN_54 -to DIPinput[6]
-set_location_assignment PIN_52 -to DIPinput[7]
+# Control buttons and 8-bit DIP switch input
+# Active high with 10kΩ pull-down resistors, wire to 2V5 next to GND top-right
+set_location_assignment PIN_120 -to LeftButton
+set_location_assignment PIN_115 -to RightButton
+set_location_assignment PIN_112 -to PauseButton
+set_location_assignment PIN_110 -to ResetButton
+set_location_assignment PIN_142 -to DIPinput[0]
+set_location_assignment PIN_138 -to DIPinput[1]
+set_location_assignment PIN_136 -to DIPinput[2]
+set_location_assignment PIN_133 -to DIPinput[3]
+set_location_assignment PIN_129 -to DIPinput[4]
+set_location_assignment PIN_127 -to DIPinput[5]
+set_location_assignment PIN_125 -to DIPinput[6]
+set_location_assignment PIN_121 -to DIPinput[7]
 
 # Output to 4 in 1 MAX7219 4x8x8 LED module
-# Connect the module's VCC pin to a 5V pin
+# Wire the module's VCC pin to the board's 5V top header pin next to 110/111
 set_location_assignment PIN_111 -to MAX7219CLK
 set_location_assignment PIN_113 -to MAX7219CS
 set_location_assignment PIN_119 -to MAX7219DIN
