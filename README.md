@@ -22,10 +22,10 @@
 * **I/O**: 8-bit DIP switch at 0xFF; four daisy-chained MAX7219 8×8 LED matrices on three pins
 * **Execution controls**: Seven speed levels (0 Hz-4 kHz) on two buttons, pause with step execution, reset
 * **Display**: Speed level (one-hot), clock, program counter, instruction, flags, registers, stack area, DIP input, and a configurable memory block
-* **Assembly syntax**: Hybrid of ARM, x86, and textbook pseudocode
+* **Assembly syntax**: Hybrid of ARM (using a flexible 2nd operand), x86, and textbook pseudocode
 * **Assembler**: Written in ISO C99, using stdin/stdout/stderr only; emits a formatted and annotated Program.vhd package
-* **Toolchain**: Based on the Sc1 editor with syntax coloring and Lua / batch scripts; F5 assembles and simulates in GHDL/GTKWave; F7 dumps Program.vhd; F8 assembles and simulates in ModelSim
-* **Board presets**: Sipeed Tang Primer 25K (Gowin), generic Cyclone IV (Quartus), Olimex GateMateA1 (OSS CAD Suite, run by a custom script)
+* **Toolchain**: Includes the Assembler, GHDL, GTKWave, and the Sc1 editor with syntax coloring and scripts for one-click assembly and simulation
+* **Board presets**: Sipeed Tang Primer 25K (Gowin), generic Cyclone IV (Quartus), Olimex GateMateA1 (OSS CAD Suite), each with a step-by-step guide
 * **Verification**: ISA compliance suite (76 checks), nth Fibonacci with Dijkstra's recursive method, and the LC-3 textbook maze escape
 
 ## Instruction Set Architecture
