@@ -4,7 +4,7 @@ echo ==========================================
 echo E80 Toolchain Dependencies Download Script
 echo You need to run this script within the E80
 echo Installer folder and then compile setup.nsis
-echo using the strlen_8192 version from
+echo using the latest strlen_8192 version from
 echo https://sourceforge.net/projects/nsis
 echo ==========================================
 
@@ -15,11 +15,11 @@ mkdir GHDL
 mkdir GHDL\GTKwave
 
 echo Downloading Sc1.exe...
-curl -# -L -o Sc1.exe https://sourceforge.net/projects/scintilla/files/SciTE/5.6.2/Sc32_562.exe/download
+curl -# -L -o Sc1.exe https://sourceforge.net/projects/scintilla/files/SciTE/5.6.3/Sc32_563.exe/download
 echo.
 
 echo Downloading GHDL...
-curl -# -L -o ghdl.zip https://github.com/ghdl/ghdl/releases/download/v6.0.0/ghdl-mcode-6.0.0-mingw64.zip
+curl -# -L -o ghdl.zip https://github.com/ghdl/ghdl/releases/download/v6.1.0/ghdl-mcode-6.1.0-ucrt64.zip
 tar -xf ghdl.zip -C GHDL
 echo.
 
@@ -28,7 +28,7 @@ curl -# -L -o gtkwave.zip https://sourceforge.net/projects/gtkwave/files/gtkwave
 tar -xf gtkwave.zip -C GHDL
 echo.
 
-echo Cleaning up redudant files
+echo Cleaning up redundant files
 del ghdl.zip
 del gtkwave.zip
 rd /s /q GHDL\include
@@ -47,16 +47,9 @@ rd /s /q GHDL\GTKwave\lib\tcl8.5\msgs
 rd /s /q GHDL\GTKwave\lib\tcl8.5\opt0.4
 rd /s /q GHDL\GTKwave\lib\tcl8.5\tzdata
 rd /s /q GHDL\GTKwave\lib\tcl8\8.5
-del GHDL\mingw64.requirements
-del GHDL\lib\ghdl\ansi_color.sh
-del GHDL\lib\libghdl-6_0_0.dll
-del GHDL\lib\libghdl.a
-del GHDL\lib\libghdl.link
-del GHDL\lib\libghdlvpi.dll
-del GHDL\lib\libghw.dll
-del GHDL\lib\libgnat-15.dll
-del GHDL\lib\libwinpthread-1.dll
-del GHDL\lib\libgcc_s_seh-1.dll
+del /q GHDL\*
+del /q GHDL\lib\ghdl\*
+del /q GHDL\lib\*
 del GHDL\GTKwave\bin\evcd2vcd.exe
 del GHDL\GTKwave\bin\fst2vcd.exe
 del GHDL\GTKwave\bin\fstminer.exe

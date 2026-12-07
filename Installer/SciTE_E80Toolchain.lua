@@ -1,44 +1,57 @@
--- E80 Assembler-GHDL-GTKWave one-click script
+-- E80 Sc1 Script
 -- Copyright (C) 2026 Panos Stokas <panos.stokas@hotmail.com>
+-- Runs the toolchain from Sc1 with hotkeys and buttons (assembler,
+-- GHDL/GTKWave, ModelSim), and shows GHDL errors at their VHDL lines, from
+-- the simulation and the board builds.
 
 local homedir = props['SciteDefaultHome']
 local asmdir = homedir .. '\\Assembler'
 local program_vhd = homedir .. '\\VHDL\\Program.vhd'
 local write_error = 'Error: Cannot write file '
-local refreshlogfile = false
-local welcome_msg_shown = false
-
--- Print string without leading/trailing new lines
-function log(string)
-	string = string:gsub("^[\n\r]+", ""):gsub("[\n\r]+$", "")
-	print(string)
-end
 
 function OnOpen(file)
-	-- Check if a logfile is (re)opened and rely on OnUpdateUI() to refresh it;
-	-- this requires check.if.already.open=1 and load.on.activate=1
-	if string.match(file, "%.log$") then
-		refreshlogfile = true
-		return -- don't show welcome message on logs
-	end
-	-- show a help message on editor startup
-	if welcome_msg_shown then return end
-	log("************ E80 Toolchain Hotkeys ***********")
-	log(" F5: Assemble and simulate (GHDL/GTKWave)     ")
-	log(" F7: Assemble and inspect VHDL output         ")
-	log(" F8: Assemble and simulate (ModelSim)         ")
-	log("**********************************************")
-	welcome_msg_shown = true
-end
-
--- If it's a log file, move to its last line (had to be performed here
--- because editor:DocumentEnd() doesn't always work on OnOpen() event
-function OnUpdateUI()
-	if refreshlogfile then
+	if props['FileExt'] == 'log' then
+		-- move to the last line of logfiles to quickly find the error
 		editor:DocumentEnd()
 		editor:VerticalCentreCaret()
-		refreshlogfile = false
 	end
+end
+
+-- Print string without leading/trailing new lines
+function log(line)
+	local str = tostring(line):gsub("^[\n\r]+", ""):gsub("[\n\r]+$", "")
+	print(str)
+end
+
+-- Print GHDL's output in the log pane, and open the file of the first error at
+-- its line. GHDL reports errors as file:line:column:error: message, with the
+-- file relative to the dir it ran in
+function ShowGHDL(output, dir)
+	log(output:gsub("[%.\\]*VHDL\\", "")) -- report names only
+	for line in output:gmatch("[^\r\n]+") do
+		local file, row = line:match("^(.-%.vhdl?):(%d+):%d+:error:")
+		if file then
+			scite.Open(dir .. '\\' .. file)
+			editor:GotoLine(tonumber(row) - 1)
+			editor:VerticalCentreCaret()
+			return
+		end
+	end
+end
+
+-- Called on a GHDL error by synth.bat and Quartus's preflow.tcl, when they
+-- open ghdl.log in the Sc1 editor; the log is then moved to the log pane,
+-- through ShowGHDL which also handles opening the first offending VHDL file
+function ShowGHDLLog()
+	scite.MenuCommand(IDM_REVERT) -- reload, in case the log was already open
+	local text = editor:GetText()
+	local dir = props['FileDir'] -- GHDL ran in the log's folder
+	scite.MenuCommand(IDM_CLOSE) -- the log pane shows it instead
+	-- open the log pane before printing, otherwise it won't scroll to the
+	-- last line of the log
+	if output.LinesOnScreen == 0 then scite.MenuCommand(IDM_TOGGLEOUTPUT) end
+	scite.MenuCommand(IDM_CLEAROUTPUT) -- clear log pane
+	ShowGHDL(text, dir)
 end
 
 -- Assemble with E80asm and save VHDL output to Program.vhd
@@ -58,7 +71,7 @@ function Assemble()
 	-- ending string of the VHDL output. E80ASM requires the presence of
 	-- template.vhd in the current folder, so we must first change to asmdir.
 	local handle = io.popen('cd "' .. asmdir .. '" && '
-		.. 'E80ASM.exe /Q < "' .. temp_src .. '" 2>&1')
+		.. '.\\E80ASM.exe /Q < "' .. temp_src .. '" 2>&1')
 	local assembler_out = handle:read("*a")
 	handle:close()
 	assembler_out = assembler_out:gsub("%s+$", "") -- chomp output
@@ -94,7 +107,6 @@ function Assemble()
 	return 1
 end
 
-
 -- Assemble and simulate with GHDL\GTKWave (F5 on .e80asm)
 function Assembler_GHDL_GTKWave()
 	scite.MenuCommand(IDM_CLEAROUTPUT) -- clear log pane
@@ -102,17 +114,17 @@ function Assembler_GHDL_GTKWave()
 	local handle = io.popen('cmd /c GHDL\\g 2>&1')
 	local g_bat_output = handle:read("*a")
 	handle:close()
-	log(g_bat_output)
+	ShowGHDL(g_bat_output, homedir .. '\\GHDL')
 end
 
--- Simulate with GHDL\GTKWave (F5 on Program.vhd)
+-- Simulate with GHDL\GTKWave (F5 on VHDL)
 function GHDL_GTKWave()
 	scite.MenuCommand(IDM_CLEAROUTPUT) -- clear log pane
-	scite.MenuCommand(106) -- save first, Program.vhd could have been modified
+	scite.MenuCommand(106) -- save first, the VHDL file could have been modified
 	local handle = io.popen('cmd /c GHDL\\g 2>&1')
 	local g_bat_output = handle:read("*a")
 	handle:close()
-	log(g_bat_output)
+	ShowGHDL(g_bat_output, homedir .. '\\GHDL')
 end
 
 -- Assemble and inspect VHDL output (F7 on .e80asm)
@@ -133,12 +145,58 @@ function Assembler_ModelSim()
 	log(m_bat_output)
 end
 
--- Simulate with ModelSim (F8 on Program.vhd)
+-- Simulate with ModelSim (F8 on VHDL)
 function ModelSim()
 	scite.MenuCommand(IDM_CLEAROUTPUT) -- clear log pane
-	scite.MenuCommand(106) -- save first, Program.vhd could have been modified
+	scite.MenuCommand(106) -- as in GHDL\GTKWave
 	local handle = io.popen('cmd /c ModelSim\\m 2>&1')
 	local m_bat_output = handle:read("*a")
 	handle:close()
 	log(m_bat_output)
+end
+
+-- Standard button strip (without ModelSim)
+local strip_functions = {} -- hotkey functions for button strip
+local strip_functions_VHDL = {GHDL_GTKWave}
+local strip_buttons_VHDL = "(F5: GHDL → GTKWave)"
+local strip_functions_Assembly = {Assembler_GHDL_GTKWave, Show_VHDL}
+local strip_buttons_Assembly = "(F5: Assembler → GHDL → GTKWave)(F7: Assembler → open Program.vhd)"
+
+-- Additional buttons if ModelSim is installed; ModelSim (or Questa) is
+-- considered installed if vsim -version reports "vsim" followed by a space
+local handle = io.popen('vsim -version 2>&1')
+local modelsim_installed = handle:read("*a"):find("vsim ", 1, true) ~= nil
+handle:close()
+if modelsim_installed then
+	table.insert(strip_functions_VHDL, ModelSim)
+	strip_buttons_VHDL = strip_buttons_VHDL .. "(F8: ModelSim)"
+	table.insert(strip_functions_Assembly, Assembler_ModelSim)
+	strip_buttons_Assembly = strip_buttons_Assembly .. "(F8: Assembler → ModelSim)"
+else
+	-- Remove ModelSim hotkeys and Tool menu entries
+	props["command.name.3.*"] = ""
+	props["command.3.*"] = ""
+end
+
+-- Show/update the button strip whenever the editor shows a different file
+function OnClear()
+	local ext = props['FileExt']
+	if ext == 'vhd' or ext == 'vhdl' then
+		strip_functions = strip_functions_VHDL
+		scite.StripShow(strip_buttons_VHDL)
+	elseif ext == 'txt' or ext == 'log' or ext == 'properties' or ext == 'lua' then
+		scite.StripShow("")
+		strip_functions = {}
+	else -- E80 assembly, the default for any other file (as in SciTEGlobal.properties)
+		strip_functions = strip_functions_Assembly
+		scite.StripShow(strip_buttons_Assembly)
+	end
+	editor:GrabFocus() -- StripShow steals keyboard focus, so give it back to the editor
+end
+
+-- Run a hotkey function depending on which button is being clicked on the strip
+function OnStrip(control, change)
+	if change == 1 then -- change = 1 when a button is clicked
+		strip_functions[control + 1]() -- control = button index
+	end
 end

@@ -9,7 +9,7 @@
 ; .SIMDIP 13 (n=13) will require 13,179 cycles to complete which exceeds the
 ; default simulation max of 1000 cycles. You can either modify g.bat to
 ; increase the default max duration to 1350ns, or simply set SIMDIP to a
-; lesser value (.SIMPDIP 7 will run in 719 cycles)
+; lesser value (.SIMDIP 7 will run in 719 cycles)
 
 .MONITOR 240 ; map Matrix4 to stack space 240-247 (Matrix3 maps 248-254)
 .SIMDIP 13 ; nth Fibonacci number to output on R0 -- fib(13) = 233

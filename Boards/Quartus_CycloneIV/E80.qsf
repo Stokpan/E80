@@ -82,18 +82,15 @@ set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to MAX7219DIN
 ###############################
 
 set_global_assignment -name SDC_FILE E80.sdc
-set_global_assignment -name VHDL_FILE Board.vhd
-set_global_assignment -name VHDL_FILE ../../VHDL/Interface.vhd
-set_global_assignment -name VHDL_FILE ../../VHDL/Support.vhd
-set_global_assignment -name VHDL_FILE ../../VHDL/Computer.vhd
-set_global_assignment -name VHDL_FILE ../../VHDL/RAM.vhd
-set_global_assignment -name VHDL_FILE ../../VHDL/Program.vhd
-set_global_assignment -name VHDL_FILE ../../VHDL/CPU.vhd
-set_global_assignment -name VHDL_FILE ../../VHDL/RegisterFile.vhd
-set_global_assignment -name VHDL_FILE ../../VHDL/BasicDFF.vhd
-set_global_assignment -name VHDL_FILE ../../VHDL/ALU.vhd
-set_global_assignment -name VHDL_FILE ../../VHDL/Adder.vhd
+set_global_assignment -name VHDL_FILE E80Quartus.vhd
 set_global_assignment -name TOP_LEVEL_ENTITY Interface
+
+################
+# Script Files #
+################
+
+set_global_assignment -name PRE_FLOW_SCRIPT_FILE "quartus_sh:preflow.tcl"
+set_global_assignment -name POST_FLOW_SCRIPT_FILE "quartus_sh:postflow.tcl"
 
 #################
 # FPGA settings #
@@ -148,5 +145,4 @@ set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
 set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
 set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
 set_global_assignment -name LAST_QUARTUS_VERSION 13.1
-set_global_assignment -name POST_FLOW_SCRIPT_FILE "quartus_sh:postflow.tcl"
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top

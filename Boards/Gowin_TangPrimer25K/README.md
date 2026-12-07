@@ -16,5 +16,13 @@ This is a [low-cost](https://www.aliexpress.com/item/1005008239975175.html) (€
 
 The precompiled `hello.e80asm` program will start running with speed level set to 2 (~1 Hz) until the Halt flag is set (matrix 1, row 7, rightmost LED). Use the Reset button to restart the program, Left and Right to control speed level, and Pause for step execution (if speed is set to 0). To run another program, assemble it first (F5, F7, or F8) and then repeat steps 8-9.
 
+The board can be flashed so that the program automatically starts when it's powered:
+
+1. On the Programmer, double-click on the selected Operation to open Device Configuration.
+2. Select Access Mode: External Flash Mode 5A, and Operation: exFlash Erase, Program 5A.
+3. Click Save and click on Program/Configure to flash the bitstream.
+
+To clear the board, select Operation: exFlash Bulk Erase 5A in step #2.
+
 [^1]: SHA256:99f339ada2104b9b7f19cfded2b6d6f223038f61e8c6a0adae8631d30c5e6fe6
 [^2]: SHA256:4ecaa95df3da3621486a043aef8b3050b8bafe7c901402871e816229ef82039b

@@ -20,7 +20,7 @@ RequestExecutionLevel user
 ; Interface Settings
 !define MUI_ICON "e80icon.ico" 
 !define MUI_UNICON "e80icon.ico"
-!define MUI_WELCOMEPAGE_TEXT "This wizard will guide you through the installation of the E80 Toolchain.$\r$\n$\r$\nThis is a portable installation that includes all requirements for simulation, and settings for three FPGA boards.$\r$\n$\r$\nNote: EDA software such as Quartus must be installed separately.$\r$\n$\r$\nClick Next to continue."
+!define MUI_WELCOMEPAGE_TEXT "This is a portable installation that includes all requirements for writing and simulating E80 Assembly programs, and for modifying the CPU in VHDL-2008.$\r$\n$\r$\nIt also includes presets and compilation scripts for three FPGA boards, as described in the included README; their EDA software, such as Quartus, must be installed separately.$\r$\n$\r$\nClick Next to continue."
 !define MUI_DIRECTORYPAGE_TEXT_TOP "Avoid spaces or non-ASCII characters in the installation path, especially if you intend to synthesize with Quartus."
 ; Pages
 !insertmacro MUI_PAGE_WELCOME
@@ -28,6 +28,7 @@ RequestExecutionLevel user
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
 !insertmacro MUI_PAGE_FINISH
+!define MUI_UNCONFIRMPAGE_TEXT_TOP "This will remove all files and subfolders from the installation, including your own programs and changes to the VHDL files."
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_LANGUAGE "English"
@@ -67,9 +68,7 @@ Section "Portable requirements" SecCore
 
 	SetOutPath "$INSTDIR\Assembler"
 	File "..\Assembler\E80ASM.exe"
-	File "..\Assembler\*.vhd"
-	File "..\Assembler\*.e80asm"
-	File "..\Assembler\*.tim"
+	File "..\Assembler\template.vhd"
 
 	SetOutPath "$INSTDIR\Boards"
 	File /r "..\Boards\*.*"
@@ -78,6 +77,7 @@ Section "Portable requirements" SecCore
 	File /r "..\Images\*.*"
 
 	SetOutPath "$INSTDIR"
+	File "..\Assembler\*.e80asm"
 	File "..\LICENSE"
 	File "..\README.md"
 	File "*.txt"
@@ -99,7 +99,7 @@ Section "Portable requirements" SecCore
 	WriteRegStr HKCU "${REG_UNINSTALL}" "InstallLocation" "$INSTDIR"
 	WriteRegStr HKCU "${REG_UNINSTALL}" "DisplayIcon" "$INSTDIR\e80icon.ico"
 	WriteRegStr HKCU "${REG_UNINSTALL}" "Publisher" "Panos Stokas"
-	WriteRegStr HKCU "${REG_UNINSTALL}" "DisplayVersion" "4.6"
+	WriteRegStr HKCU "${REG_UNINSTALL}" "DisplayVersion" "5.0"
 	WriteRegDWORD HKCU "${REG_UNINSTALL}" "NoModify" 1
 	WriteRegDWORD HKCU "${REG_UNINSTALL}" "NoRepair" 1
 	; Show the total size of the installed files in Programs and Features (or whatever name Microsoft chooses for the installed programs list)
@@ -141,7 +141,6 @@ SectionEnd
 	!insertmacro MUI_DESCRIPTION_TEXT ${SecModelSim} "Create and enable a custom E80 layout on ModelSim. You can use ModelSim's Layout menu to reset and delete the custom layout."
 !insertmacro MUI_FUNCTION_DESCRIPTION_END
 
-; Uninstaller Section
 Section "Uninstall"
 	; Remove Registry Keys
 	DeleteRegKey HKCU "Software\E80Toolchain"
@@ -156,14 +155,7 @@ Section "Uninstall"
 	RMDir /r "$INSTDIR\Assembler"
 	RMDir /r "$INSTDIR\Boards"
 	RMDir /r "$INSTDIR\Images"
-	Delete "$INSTDIR\Sc1.exe"
-	Delete "$INSTDIR\*.properties"
-	Delete "$INSTDIR\*.lua"
-	Delete "$INSTDIR\*.ico"
-	Delete "$INSTDIR\*.txt"
-	Delete "$INSTDIR\README.md"
-	Delete "$INSTDIR\LICENSE"
-	Delete "$INSTDIR\Uninstall.exe"
+	Delete "$INSTDIR\*.*"
 	RMDir "$INSTDIR"
 	RMDir /r "$SMPROGRAMS\E80 Toolchain"
 	; Remove the uninstaller entry from Windows Registry

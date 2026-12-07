@@ -1,8 +1,7 @@
 -----------------------------------------------------------------------
 -- E80 Support Library
 -- Copyright (C) 2026 Panos Stokas <panos.stokas@hotmail.com>
--- Provides types and a few functions to allow for cleaner code that's
--- compatible with Quartus Lite which doesn't fully support VHDL2008.
+-- Provides types and a few functions to allow for cleaner code.
 -----------------------------------------------------------------------
 
 LIBRARY ieee;
@@ -15,12 +14,6 @@ PACKAGE support IS
 
 	-- Equivalent of TO_INTEGER with a vector argument for indexing purposes.
 	FUNCTION int(arg : STD_LOGIC_VECTOR) RETURN NATURAL;
-
-	-- Simplified version of STD_MATCH that can be used in both boolean and
-	-- std_logic expressions to substitute "?=" matching and unary logic
-	-- operators that Quartus Lite doesn't support.
-	FUNCTION match(arg1, arg2 : STD_LOGIC_VECTOR) RETURN BOOLEAN;
-	FUNCTION match(arg1, arg2 : STD_LOGIC_VECTOR) RETURN STD_LOGIC;
 
 	-- Reverses a given vector, useful for shift registers
 	FUNCTION reverse_vector(arg : STD_LOGIC_VECTOR) RETURN STD_LOGIC_VECTOR;
@@ -36,31 +29,6 @@ PACKAGE BODY support IS
 			END IF;
 		END LOOP;
 		RETURN result;
-	END;
-
-	FUNCTION match(arg1, arg2 : STD_LOGIC_VECTOR) RETURN BOOLEAN IS
-		-- reorder to make DOWNTOs compatible with FOR I IN RANGE
-		ALIAS v1 : STD_LOGIC_VECTOR(1 TO arg1'LENGTH) IS arg1;
-		ALIAS v2 : STD_LOGIC_VECTOR(1 TO arg2'LENGTH) IS arg2;
-	BEGIN
-		FOR I IN v2'RANGE LOOP -- match("abc","a") = true
-			IF v2(I) = '-' THEN  -- skip don't cares on arg2
-				NEXT;
-			-- compare as bit to treat undefined as zeros in simulation
-			ELSIF To_bit(v1(I)) XOR To_bit(v2(I)) THEN
-				RETURN FALSE;
-			END IF;
-		END LOOP;
-		RETURN TRUE;
-	END;
-
-	FUNCTION match(arg1, arg2 : STD_LOGIC_VECTOR) RETURN STD_LOGIC IS
-	BEGIN
-		IF match(arg1, arg2) THEN
-			RETURN '1';
-		ELSE
-			RETURN '0';
-		END IF;
 	END;
 
 	FUNCTION reverse_vector(arg : STD_LOGIC_VECTOR) RETURN STD_LOGIC_VECTOR IS

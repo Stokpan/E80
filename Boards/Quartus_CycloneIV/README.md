@@ -15,13 +15,12 @@ This is a [low-cost](https://www.aliexpress.com/item/1005009825630078.html) (€
 
 The precompiled `hello.e80asm` program will start running with speed level set to 2 (~1 Hz) until the Halt flag is set (matrix 1, row 7, rightmost LED). Use the Reset button to restart the program, Left and Right to control speed level, and Pause for step execution (if speed is set to 0). To run another program, assemble it first (F5, F7, or F8) and then repeat steps 7-8.
 
-This board can be flashed so that the program automatically starts when it's powered:
+The board can be flashed so that the program automatically starts when it's powered:
 
 1. Click on the auto-added `output_files/E80.sof` entry and delete it.
 2. Add File > `output_files/E80.jic`.
 3. Click on the EPCS4 device Program/Configure checkbox; this should auto-check EP4CE6 device's checkbox as well.
 4. Click Start and wait for the Progress bar to reach 100%.
-5. Power off the board.
 
 To clear the board, click on Erase instead of Program/Configure in step #3.
 

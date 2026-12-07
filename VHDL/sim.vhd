@@ -2,7 +2,8 @@
 -- E80 Computer Simulation Top Unit
 -- Copyright (C) 2026 Panos Stokas <panos.stokas@hotmail.com>
 -- Runs the E80 Computer on a simulated clock after a short reset.
--- Gates the clock to low on Halt to end simulation on GHDL.
+-- Gates the clock to low on Halt, or on an undefined instruction after
+-- reset, to end simulation on GHDL.
 -- Shows the instruction being executed from the RAM, in addition to the
 -- PC and Registers provided by the Computer.
 -- Generates .MONITOR as 64 bit vector to show in an ASCII row and as
@@ -24,7 +25,7 @@ ARCHITECTURE a1 OF sim IS
 	SIGNAL MonitorVector : STD_LOGIC_VECTOR(0 TO 63);
 	SIGNAL MonitorArray  : WORDx8;
 BEGIN
-	Halt <= R(6)(0);
+	Halt <= '1' WHEN IS_X(Instr1) AND Reset = '0' ELSE R(6)(0);
 	CLK <= '0' AFTER 50 ps WHEN CLK OR Halt ELSE '1' AFTER 50 ps;
 	Reset <= '0' AFTER 120 ps;
 	Instr1 <= RAM(int(PC));                                 -- from RAM.vhd

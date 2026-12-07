@@ -40,6 +40,6 @@ REM Close the previous GTKWave window
 taskkill /im gtkwave.exe >nul 2>&1
 echo Opening waveforms in GTKWave.
 REM Open GTKWave through vbscript, otherwise it will lock the caller process (Sc1) until closed
-gtkwave.vbs %top%.gtkw
+.\gtkwave.vbs %top%.gtkw
 
 :end

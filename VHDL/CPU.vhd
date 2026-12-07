@@ -17,7 +17,7 @@ ENTITY CPU IS PORT (
 	Instr1     : IN WORD;       -- instruction part 1 / [PC]
 	Instr2     : IN WORD;       -- instruction part 2 / [PC+1]
 	Data       : IN WORD;       -- [MemAddr] if MemAddr<0xFF, else DIP input
-	PC         : BUFFER WORD;   -- program counter (+ LED display)
+	PC         : OUT WORD;      -- program counter (+ LED display)
 	MemAddr    : OUT WORD;      -- memory address to be read or written
 	MemWriteEn : OUT STD_LOGIC; -- write enable for MemAddr
 	MemNext    : OUT WORD;      -- next cycle value at MemAddr
@@ -88,27 +88,27 @@ BEGIN
 	-----------------------------------------------------------------------
 	-- By default, all instructions are treated as types 4 and 5 with opcodes
 	-- matching their required ALUop. The following ones need custom handling:
-	isHLT    <= match(Instr1,"00000000");
-	isNOP    <= match(Instr1,"00000001");
-	isJMP    <= match(Instr1,"00000010");
-	isJC     <= match(Instr1,"00000100");
-	isJNC    <= match(Instr1,"00000101");
-	isJZ     <= match(Instr1,"00000110");
-	isJNZ    <= match(Instr1,"00000111");
-	isJS     <= match(Instr1,"00001000");
-	isJNS    <= match(Instr1,"00001001");
-	isJV     <= match(Instr1,"00001010");
-	isJNV    <= match(Instr1,"00001011");
-	isCALL   <= match(Instr1,"11101000");
-	isRETURN <= match(Instr1,"11111000");
-	isSTORE  <= match(Instr1,"1000----");
-	isLOAD   <= match(Instr1,"1001----");
-	isMOV    <= match(Instr1,"0001----");
-	isSHIFT  <= match(Instr1,"10100---") OR   -- LSHIFT
-	            match(Instr1,"11010---");     -- RSHIFT
-	isPUSH   <= match(Instr1,"11100---");
-	isPOP    <= match(Instr1,"11110---");
-	noALU    <= match(Instr1,"-00-----");     -- bypass ALU and flags
+	isHLT    <= Instr1 ?= "00000000";
+	isNOP    <= Instr1 ?= "00000001";
+	isJMP    <= Instr1 ?= "00000010";
+	isJC     <= Instr1 ?= "00000100";
+	isJNC    <= Instr1 ?= "00000101";
+	isJZ     <= Instr1 ?= "00000110";
+	isJNZ    <= Instr1 ?= "00000111";
+	isJS     <= Instr1 ?= "00001000";
+	isJNS    <= Instr1 ?= "00001001";
+	isJV     <= Instr1 ?= "00001010";
+	isJNV    <= Instr1 ?= "00001011";
+	isCALL   <= Instr1 ?= "11101000";
+	isRETURN <= Instr1 ?= "11111000";
+	isSTORE  <= Instr1 ?= "1000----";
+	isLOAD   <= Instr1 ?= "1001----";
+	isMOV    <= Instr1 ?= "0001----";
+	isSHIFT  <= Instr1 ?= "10100---" OR   -- LSHIFT
+	            Instr1 ?= "11010---";     -- RSHIFT
+	isPUSH   <= Instr1 ?= "11100---";
+	isPOP    <= Instr1 ?= "11110---";
+	noALU    <= Instr1 ?= "-00-----";     -- bypass ALU and flags
 	isStack  <= isPUSH OR isCALL OR isPOP OR isRETURN;
 	-------------------------------------------------------------------
 	-- Arithmetic Logical Unit

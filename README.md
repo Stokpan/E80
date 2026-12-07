@@ -12,21 +12,21 @@
 ## Features
 
 * **Architecture**: 8-bit word/address, von Neumann, Load/Store, single cycle
-* **VHDL**: Gate-transparent for the CPU and its components, behavioral for the rest
-* **Instruction set**: Derived from a survey of introductory assembly sources, variable size (1 or 2 words), up to 2 operands
+* **Design Entry**: VHDL-2008, gate-transparent for the CPU, behavioral for the RAM and the Interface
+* **Instruction Set**: Derived from a survey of introductory assembly sources, 1 or 2 words, up to 2 operands
 * **Addressing**: Immediate, direct, register, register-indirect
 * **Registers**: Six general-purpose (R0-R5), flags (R6), stack pointer (R7)
-* **Flags**: Carry, Zero, Sign, and Overflow, each tested by conditional jumps; Halt stops execution and simulation
-* **Memory**: One read/write and two read ports, addressable at 0x00-0xFE, reloaded from the assembled program on reset
+* **Flags**: Carry, Zero, Sign, Overflow, and Halt, which stops execution and simulation
+* **Memory**: Addressable at 0x00-0xFE, reloaded with the program on reset
 * **Stack**: Full-descending, stack pointer initialized at 0xFF
-* **I/O**: 8-bit DIP switch at 0xFF; four daisy-chained MAX7219 8×8 LED matrices on three pins
-* **Execution controls**: Seven speed levels (0 Hz-4 kHz) on two buttons, pause with step execution, reset
-* **Display**: Speed level (one-hot), clock, program counter, instruction, flags, registers, stack area, DIP input, and a configurable memory block
-* **Assembly syntax**: Hybrid of ARM, x86, and textbook pseudocode
-* **Assembler**: Written in ISO C99, using stdin/stdout/stderr only; emits a formatted and annotated Program.vhd package
-* **Toolchain**: Based on the Sc1 editor with syntax coloring and Lua / batch scripts; F5 assembles and simulates in GHDL/GTKWave; F7 dumps Program.vhd; F8 assembles and simulates in ModelSim
-* **Board presets**: Sipeed Tang Primer 25K (Gowin), generic Cyclone IV (Quartus), Olimex GateMateA1 (OSS CAD Suite, run by a custom script)
-* **Verification**: ISA compliance suite (76 checks), nth Fibonacci with Dijkstra's recursive method, and the LC-3 textbook maze escape
+* **I/O**: 8-bit DIP switch at 0xFF; four MAX7219 8×8 LED matrices on three pins
+* **Execution Controls**: Seven speed levels (0 Hz-4 kHz), pause with step execution, reset
+* **Display**: The CPU state, stack area, and a configurable block of 8 words
+* **Assembly Syntax**: Hybrid of ARM (flexible 2nd operand), x86, and textbook pseudocode
+* **Assembler**: ISO C99, standard streams only; emits an annotated Program.vhd
+* **Toolchain**: Sc1 editor with one-click assembly and simulation on GHDL/GTKWave (and ModelSim if available)
+* **Board Presets**: Sipeed Tang Primer 25K (Gowin), generic Cyclone IV (Quartus), Olimex GateMateA1 (OSS CAD Suite), each with a step-by-step guide
+* **Verification**: ISA suite (76 checks), Fibonacci with Dijkstra's recursive method, the LC-3 textbook maze
 
 ## Instruction Set Architecture
 
@@ -202,10 +202,10 @@ subroutine:
     RETURN
 ```
 
-To simulate it, first install the latest E80 Toolchain release, start the E80 Editor and either open `Assembler\hello.e80asm` from the installation folder or paste the code into it:
+To simulate it, first install the latest E80 Toolchain release, start the E80 Editor and either open `hello.e80asm` from the installation folder or paste the code into it:
 <br>
 <br><img src="Images/Simulation/Sc1Assembly.png">
-<br>_Editor window with assembly code. Notice that syntax highlighting for the E80 assembly language has been enabled by default._
+<br>_Editor window with assembly code. Syntax highlighting is enabled, and the bottom strip provides easy access to the toolchain functions._
 
 Hit F5. The editor will automatically assemble the code into a VHDL-based format, run the entire design with GHDL, and launch GTKWave to view the waveforms. The single-cycle architecture allows the waveforms to read as a program trace.
 <br>
@@ -217,14 +217,14 @@ You can make changes in the assembly source, and press F5 again; the previous GT
 You can also hit F7 to view the generated Program.vhd file, without simulation:
 <br>
 <br><img src="Images/Simulation/Sc1VHDL.png">
-<br>_VHDL output of the assembler. Notice how the assembler formats the output into columns according to instruction size, and annotates each line to its respective disassembled instruction, ASCII character or number._
+<br>_VHDL output, formatted according to instruction size, and annotated by the assembler._
 
-Finally, you can press F8 to simulate in ModelSim:
+Finally, if ModelSim is installed, you can press F8 to simulate in it:
 <br>
 <br><img alt="ModelSim simulation and waveform" src="Images/Simulation/ModelSim.png">
-<br>_The E80 Layout view (enabled at the corresponding Layout menu) is offered during installation._
+<br>_In this screenshot, ModelSim is using the E80 view (from the Layout menu) which is offered during installation._
 
-Unlike GHDL, ModelSim cannot be included in the toolchain, but it's currently free to [download](https://download.altera.com/akdlm/software/acdsinst/20.1std.1/720/ib_installers/ModelSimSetup-20.1.1.720-windows.exe)[^1]. Also ModelSim is slower to start, so pressing F8 again will update the simulation on the current ModelSim window instead of starting a new one.
+Pressing F8 again will update the simulation on the current ModelSim window instead of starting a new one. ModelSim cannot be included in the toolchain, but it's currently free to [download](https://download.altera.com/akdlm/software/acdsinst/20.1std.1/720/ib_installers/ModelSimSetup-20.1.1.720-windows.exe)[^1].
 
 [^1]: SHA256:dd6149bc80f56ad878bd4e650e528a6d359be814001c3cff8ea54427c7db7a7c
 
@@ -280,7 +280,7 @@ Output is provided by a 4x8x8 LED module driven by four daisy-chained MAX7219 ch
 
 The following assumes that you have set an FPGA board according to the instructions in the previous section.
 
-Start the E80 Editor, open `Assembler\hello.e80asm` and hit F5 to assemble and simulate it. Resize the GTKWave window to reveal the Monitor Rows at the bottom. Select all signals except the Monitor string, and set them to Binary as seen here:
+Start the E80 Editor, open `hello.e80asm` and hit F5 to assemble and simulate it. Resize the GTKWave window to reveal the Monitor Rows at the bottom. Select all signals except the Monitor string, and set them to Binary as seen here:
 <br>
 <br><img src="Images/Hardware/GTKwave.png">
 <br>_`hello.e80asm` on GHDL+GTKWave with vectors set to binary to provide a direct comparison with the execution state display._
@@ -288,4 +288,4 @@ Start the E80 Editor, open `Assembler\hello.e80asm` and hit F5 to assemble and s
 You can now follow the board-specific instructions from the previous section to compile the project on your EDA and run the program. To execute it step-by-step, press Left until the speed level is 0, press Reset to restart it, and then press Pause for each step, comparing the LED display with the simulated results on GTKWave.
 <br>
 <br><img src="Images/Hardware/LEDmatrix.png">
-<br>_`hello.e80asm` final execution state shown on the 4x8x8 LED display._
+<br>_Final execution state of `hello.e80asm` on the 4x8x8 LED display, annotated with the matching GTKWave signals._

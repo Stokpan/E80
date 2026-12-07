@@ -32,10 +32,10 @@ REM OSS-CAD-Suite component paths from its environment.bat
 set PYTHON_EXECUTABLE=%YOSYSHQ_ROOT%lib\python3.exe
 set OPENFPGALOADER_SOJ_DIR=%YOSYSHQ_ROOT%share\openFPGALoader
 
-REM move to work folder (TempOutput) to prevent cluttering the main folder
-set TempOutput=%~dp0TempOutput
-md "%TempOutput%" > nul 2>&1
-cd "%TempOutput%"
+REM move to the work folder (TempOutput) to prevent cluttering the main folder
+cd "%~dp0"
+md TempOutput > nul 2>&1
+cd TempOutput
 
 REM Use nextpnr-himbaechel to check for the OSS CAD Suite presence. If nextpnr
 REM works, then everything else should because it has the most dependencies.
@@ -69,15 +69,27 @@ if exist "%TopUnit%.bit" for %%I in ("%TopUnit%.bit") do if %%~zI GTR 0 (
 	goto :prompt
 )
 
-REM Each step writes everything on its own log. If the step fails, Sc1 will
-REM be called to open the step's log, and a Lua script will force a refresh
-REM on the opened tab (in case the log was opened earlier) and move the cursor
-REM to the end of the document.
+REM Each step writes everything on its own log. If a step fails, Sc1 opens
+REM its log at the last line; on a GHDL error, Sc1 prints the log in its
+REM log pane and opens the VHDL file at the error instead.
 
 :start
 
 REM get the time (t1) before the 1st step
 call :now t1
+
+REM Check if TempOutput\* is open in another program (Windows can't
+REM rename the folder then), as the step's log couldn't be rewritten
+cd /d "%~dp0"
+ren TempOutput TempOutput_test > nul 2>&1
+if not exist TempOutput_test (
+	echo    The TempOutput folder is locked; close anything that uses its files.
+	echo ** Press any key to exit **
+	pause > nul
+	exit /b
+)
+ren TempOutput_test TempOutput
+cd TempOutput
 
 echo 1. Elaboration (ghdl)
 set log=ghdl.log
@@ -154,15 +166,23 @@ if %errorlevel%==0 (
 )
 :prompt
 echo ** Hit [1] to recompile or [5] to reload the bitstream **
+REM wait in the board folder, so that this window doesn't lock TempOutput
+cd /d "%~dp0"
 choice /C 15 /N > nul
 if %errorlevel%==1 goto :start
-if %errorlevel%==2 goto :openfpgaloader
+if %errorlevel%==2 cd TempOutput & goto :openfpgaloader
 goto :prompt
 
 :error
 echo    Failed! Opening %log%
-start /min  ..\..\..\Sc1 "%TempOutput%\%log%"
+if not "%log%"=="ghdl.log" goto :openlog
+start /min ..\..\..\Sc1 "%log%" -extender:ShowGHDLLog
+goto :recompile
+:openlog
+start /min ..\..\..\Sc1 "%log%"
+:recompile
 echo ** Hit [1] to recompile **
+cd /d "%~dp0"
 choice /C 1 /N > nul
 if %errorlevel%==1 goto :start
 exit /b

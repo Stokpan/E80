@@ -1,4 +1,4 @@
-# E80 Computer - Post-flow script
+# E80 Computer - Quartus Post-flow script
 # Converts the .sof output to a compressed JTAG Indirect Configuration (.jic)
 # file that can be flashed on the board with the Programmer.
 # Copyright (C) 2026 Panos Stokas <panos.stokas@hotmail.com>
