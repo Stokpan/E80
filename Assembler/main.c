@@ -31,7 +31,7 @@ int main(int argc, char *argv[])
 	/* Starting message (hide if /Q switch is enabled) */
 	if (argc < 2 || (strcmp(argv[1],"/Q") && strcmp(argv[1],"/q"))) {
 		fprintf(stderr,
-			"E80 CPU Assembler v4.1 - October 2026, Panos Stokas\n\n"
+			"E80 CPU Assembler v5.1 - December 2026, Panos Stokas\n\n"
 			"Translates an E80-assembly program to VHDL code via stdin.\n\n"
 			"E80ASM [/Q]\n\n"
 			"    /Q      Silent mode, hides this message.\n\n"
@@ -170,7 +170,7 @@ int main(int argc, char *argv[])
 	followed by a comment with its assembly mnemonic. For two-word instructions
 	the first part will not have a comment. Comments therefore are used to
 	differentiate between one and two word instructions and allows to create
-	well-formatted VHDL code where each instruction is writen in one line. */
+	well-formatted VHDL code where each instruction is written in one line. */
 	Out.addr = 0;
 	while (In.current) {
 		if ((instr_noarg(TOKEN))) {
@@ -273,7 +273,11 @@ int main(int argc, char *argv[])
 			printf("%s:= %d;\n", str, speed);
 		} else if (strstr(str, "MONITOR_directive") && (p = strstr(str, ":="))) {
 			*p = '\0';
-			printf("%s:= %d;\n", str, monitor);
+			if (monitor <= MONITOR_LIMIT) {
+				printf("%s:= %d;\n", str, monitor);
+			} else {
+				printf("%s:= %d; -- (clamped to boundary)\n", str, MONITOR_LIMIT);
+			}
 		} else if (strstr(str, "SIMDIP_directive") && (p = strstr(str, ":="))) {
 			*p = '\0';
 			printf("%s:= \"%s\";\n", str, simdip);
@@ -317,8 +321,7 @@ int main(int argc, char *argv[])
 					len = strlen(str);
 					// streamline comments for both instruction types
 					spaces = 39 - len;
-					sprintf(str + len, "%*c-- %-6s%s", spaces, ' ', hex, COMMENT);
-					puts(str);
+					printf("%s%*c-- %-6s%s\n", str, spaces, ' ', hex, COMMENT);
 					str[0] = 0; // prepare for new line
 					hex[0] = 0; // prepare for new hex conversion
 				}
@@ -327,7 +330,7 @@ int main(int argc, char *argv[])
 			fputs(str, stdout); // unmodified template lines
 		}
 	}
-
+	fflush(stdout); // flush VHDL to let Sc1 split the final stderr message
 	fprintf(stderr, "\n\nAssembly complete with no errors.\n");
 	
 	return NO_ERROR;

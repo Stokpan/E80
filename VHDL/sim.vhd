@@ -8,6 +8,7 @@
 -- PC and Registers provided by the Computer.
 -- Generates .MONITOR as 64 bit vector to show in an ASCII row and as
 -- an 8x8 bit array to show in 8 binary rows.
+-- Stops the simulation if the PC reaches 255 (Instr2 is at PC+1)
 -----------------------------------------------------------------------
 LIBRARY ieee;
 USE ieee.std_logic_1164.ALL, work.support.ALL, work.program.ALL;
@@ -28,8 +29,15 @@ BEGIN
 	Halt <= '1' WHEN IS_X(Instr1) AND Reset = '0' ELSE R(6)(0);
 	CLK <= '0' AFTER 50 ps WHEN CLK OR Halt ELSE '1' AFTER 50 ps;
 	Reset <= '0' AFTER 120 ps;
-	Instr1 <= RAM(int(PC));                                 -- from RAM.vhd
-	Instr2 <= RAM(int(PC)+1) WHEN int(PC) < 255 ELSE x"UU"; -- from RAM.vhd
+	PROCESS (ALL) BEGIN
+		IF PC = x"FF" THEN
+			REPORT "Program Counter out of bounds" SEVERITY warning;
+			std.env.stop;
+		ELSE
+			Instr1 <= RAM(int(PC));
+			Instr2 <= RAM(int(PC)+1);
+		END IF;
+	END PROCESS;
 	Computer: ENTITY work.Computer PORT MAP (
 		CLK,
 		Reset,

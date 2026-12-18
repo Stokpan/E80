@@ -8,6 +8,7 @@
 #define MAX_SPEED 6
 #define DEFAULT_SPEED 2
 #define DEFAULT_MONITOR 0
+#define MONITOR_LIMIT 248
 #define DEFAULT_SIMDIP "00000000"
 #define TEMPLATE "template.vhd"
 

@@ -28,7 +28,7 @@ BEGIN
 	intPC <= int(PC);
 	intMemAddr <= int(MemAddr);
 	Instr1 <= RAM(intPC);
-	Instr2 <= RAM(intPC+1) WHEN intPC < 255 ELSE x"UU"; -- RAM limit
+	Instr2 <= RAM(intPC+1);
 	Mem <= RAM(intMemAddr) WHEN NOT MemWriteEn ELSE x"UU";
 	PROCESS (CLK) BEGIN
 		IF RISING_EDGE(CLK) THEN

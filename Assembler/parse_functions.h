@@ -7,7 +7,7 @@
 /* Converts s to a decimal number according to this rule:
 <number> ::= "0x" <hex+> | "0b" <bit+> | <dec+>
 Negative numbers are converted to their 2's complement, so when the conversion
-is successful, it always returns beween 0-255. A negative return value signifies
+is successful, it always returns between 0-255. A negative return value signifies
 an error or a non-number (eg. -200 would return signed range error) */
 int number(const char *s);
 

@@ -24,8 +24,6 @@ ARCHITECTURE a1 OF ALU IS
 	SIGNAL AdderB : WORD; -- B input or 1 for INR/DCR
 	SIGNAL Sum : WORD;
 	SIGNAL Sum_C, Sum_V : STD_LOGIC;
-	-- Barrel shifter output
-	SIGNAL Rotated : WORD;
 	-- Result signals (assigned to ALUout/FlagsOut or ignored)
 	SIGNAL Result : WORD;
 	SIGNAL C, Z, S, V : STD_LOGIC;
@@ -59,23 +57,18 @@ BEGIN
 		Sum_C,
 		Sum_V);
 	-------------------------------------------------------------------
-	-- Barrel shifter
-	-------------------------------------------------------------------
-	-- Rotation is determined by the 3 LSBs of operand B.
-	Rotated <= A ROR int(B(2 DOWNTO 0));
-	-------------------------------------------------------------------
 	-- Result & Flags
 	-------------------------------------------------------------------
 	-- Result needs to be calculated, even if discarded later, for flags-only
 	-- operations. For shift operations, the carry bit holds the shifted
 	-- bit while the overflow bit is set if the sign bit was flipped.
 	Result <=
-		Rotated             WHEN isROR    ELSE
-		A AND B             WHEN isAND    ELSE
-		A OR B              WHEN isOR     ELSE
-		A XOR B             WHEN isXOR    ELSE
-		"0" & A(7 DOWNTO 1) WHEN isRSHIFT ELSE
-		A(6 DOWNTO 0) & "0" WHEN isLSHIFT ELSE
+		A ROR int(B(2 DOWNTO 0)) WHEN isROR    ELSE
+		A AND B                  WHEN isAND    ELSE
+		A OR B                   WHEN isOR     ELSE
+		A XOR B                  WHEN isXOR    ELSE
+		A SRL 1                  WHEN isRSHIFT ELSE
+		A SLL 1                  WHEN isLSHIFT ELSE
 		Sum;
 	C <= A(0) WHEN isRSHIFT ELSE A(7) WHEN isLSHIFT ELSE Sum_C;
 	Z <= NOR Result;

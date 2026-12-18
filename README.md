@@ -96,7 +96,7 @@ Flags    : Register R6 = [CZSV---H] (see ALU.vhd)
 * `HLT` freezes the PC in the current cycle, unlike normal instructions that apply on the next cycle.
 * `ROR R1,R2` rotates R1 to the right by R2 bits. This is equivalent to left rotation by 8-R2 bits.
 * Shift instructions are logical; Carry flag = shifted bit and the Overflow flag is set if the sign bit is changed.
-* Addition & subtraction is performed with a textbook adder; flags are set according to this cheatsheet:
+* Addition & subtraction are performed with a textbook adder; flags are set according to this cheatsheet:
 	```
 	               +------+-----------------------------+-----------------------+
 	               | Flag | Signed                      | Unsigned              |

@@ -78,7 +78,7 @@ function Assemble()
 	os.remove(temp_src) -- clean temp_src
 
 	-- Find the index between VHDL and logs in the assembler output.
-	-- VHDL comes first because 2>&1 places stderr before stdout
+	-- VHDL comes first because the assembler flushes it before its final message
 	local discard, end_idx = string.find(assembler_out, vhdl_end, 1, true)
 	if not end_idx then
 		-- no VHDL code was generated, output contains an error message

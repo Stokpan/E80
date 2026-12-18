@@ -132,8 +132,7 @@ BEGIN
 				IF CLK = '1' THEN
 					-- shift new bit to DIN before the next rising edge
 					DIN <= ShiftRegister(ShiftRegister'HIGH);
-					ShiftRegister(ShiftRegister'HIGH DOWNTO 1) :=
-						ShiftRegister(ShiftRegister'HIGH - 1 DOWNTO 0);
+					ShiftRegister := ShiftRegister SLL 1;
 				ELSE
 					-- DIN will be sent to register in the upcoming rising edge
 					ShiftedBits := ShiftedBits + 1;
@@ -312,9 +311,7 @@ BEGIN
 	--          Row 7: Carry, Zero, Sign, Overflow, 000, Halt
 	--          Row 8: 00000000
 	-------------------------------------------------------------------
-	WITH Speed SELECT Matrix1(0)(7 DOWNTO 1) <=
-		"1000000" WHEN 0, "0100000" WHEN 1, "0010000" WHEN 2, "0001000" WHEN 3,
-		"0000100" WHEN 4, "0000010" WHEN 5, "0000001" WHEN OTHERS;
+	Matrix1(0)(7 DOWNTO 1) <= "1000000" SRL Speed;
 	Matrix1(0)(0) <= CLK;
 	Matrix1(1) <= x"00";
 	Matrix1(2) <= PC;
