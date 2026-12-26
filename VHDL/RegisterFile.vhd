@@ -1,6 +1,6 @@
 -----------------------------------------------------------------------
 -- E80 8x8 Register File
--- Copyright (C) 2025 Panos Stokas <panos.stokas@hotmail.com>
+-- Copyright (C) 2026 Panos Stokas <panos.stokas@hotmail.com>
 -- Reads A_reg, B_reg, and Flags; writes to A_reg and W_reg. Reset is
 -- synchronous (to ensure a full first cycle) and initializes only the SP and
 -- the Halt flag.
@@ -25,7 +25,6 @@ ENTITY RegisterFile IS PORT (
 	R      : OUT WORDx8    -- register file storage (output for LED display)
 ); END;
 ARCHITECTURE a1 OF RegisterFile IS
-	SIGNAL Rnext : WORDx8; -- stored values
 	SIGNAL a, b, w : NATURAL RANGE 0 TO 7; -- indexes
 	-- Clear the Halt flag and reset the Stack Pointer to 255 (full-descending
 	-- frees this address for DIP input). The rest are left uninitialized for
@@ -36,16 +35,18 @@ BEGIN
 	b <= int(B_reg);
 	w <= int(W_reg);
 	DFF_Array: FOR i IN 0 TO 7 GENERATE
-		DFF_inst : ENTITY work.BasicDFF PORT MAP (CLK, Rnext(i), R(i));
-		Rnext(i) <=
-			 Init(i) WHEN Reset ELSE
-			 -- Typically, a=w when trying to modify the FLAGS register,
-			 -- eg. by OR FLAGS, 0b10000000 which would set the Carry flag.
-			 -- In these cases, it's essential to pass the data from ALUout
-			 -- (A_next) instead of the normal ALU Flags output (W_next).
-			 A_next  WHEN i = a ELSE -- higher priority for A_next when a=w
-			 W_next  WHEN i = w ELSE
-			 R(i);
+		SIGNAL Rnext : WORD;
+	BEGIN
+		DFF_inst : ENTITY work.BasicDFF PORT MAP (CLK, Rnext, R(i));
+		Rnext <=
+			Init(i) WHEN Reset ELSE
+			 -- a=w typically happens in instructions that explicitly modify
+			 -- flags, eg. setting the Carry flag by OR FLAGS, 0b10000000.
+			 -- In such cases the data from ALUout (A_next) must be
+			 -- prioritized over the normal ALU Flags output (W_next).
+			A_next  WHEN i = a ELSE
+			W_next  WHEN i = w ELSE
+			R(i);
 	END GENERATE;
 	A_val <= R(a);
 	B_val <= R(b);
