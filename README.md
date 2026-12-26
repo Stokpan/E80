@@ -1,4 +1,4 @@
-<a href="#"><img align="left" alt="E80 " src="Images/e80icon.svg" width="77"></a> is a simple computer developed as a Papertian Microworld. It provides a textbook-complete instruction set, a toolchain for one-click assembly and simulation, and a hardware interface with presets for three low-cost FPGA boards. The CPU is built in _gate-transparent_ VHDL corresponding to textbook logic diagrams without behavioral abstractions or arithmetic packages. This allows a student versed in elementary digital logic to understand and modify the microworld's _Object‑to‑think‑with_ instead of treating it as a black box. The project was originally developed for [my undergraduate thesis](https://apothesis.eap.gr/archive/item/222454), presented at [PACET 2026](https://sites.google.com/g.upatras.gr/pacet2026) with a [paper on IEEE Xplore](https://doi.org/10.1109/PACET68758.2026.11498245), and extended as a [full article on Electronics](https://doi.org/10.3390/electronics15204625). The article explains the methodology and engineering, and formally defines _gate-transparency_.<br clear="left">
+<a href="#"><img align="left" alt="E80 " src="Images/e80icon.svg" width="77"></a> is a simple computer developed as a Papertian Microworld, built in _gate-transparent_ VHDL corresponding to textbook logic diagrams without behavioral abstractions or arithmetic packages. It also provides a textbook-complete instruction set, a toolchain for one-click assembly and simulation, and a hardware interface with presets for three low-cost FPGA boards. These allow a student versed in elementary digital logic to not only program the microworld's _Object‑to‑think‑with_, but also understand and modify it. The project was originally developed for [my undergraduate thesis](https://apothesis.eap.gr/archive/item/222454), presented at [PACET 2026](https://sites.google.com/g.upatras.gr/pacet2026) with a [paper on IEEE Xplore](https://doi.org/10.1109/PACET68758.2026.11498245), and extended as a [full article on Electronics](https://doi.org/10.3390/electronics15204625). The article explains the methodology and engineering, and formally defines _gate-transparency_.<br clear="left">
 
 ## Table of Contents
 
@@ -12,7 +12,7 @@
 ## Features
 
 * **Architecture**: 8-bit word/address, von Neumann, Load/Store, single cycle
-* **Design Entry**: VHDL-2008, gate-transparent for the CPU, behavioral for the RAM and the Interface
+* **Design Entry**: Gate-transparent VHDL-2008
 * **Instruction Set**: Derived from a survey of introductory assembly sources, 1 or 2 words, up to 2 operands
 * **Addressing**: Immediate, direct, register, register-indirect
 * **Registers**: Six general-purpose (R0-R5), flags (R6), stack pointer (R7)

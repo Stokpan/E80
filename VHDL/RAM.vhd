@@ -1,9 +1,9 @@
 -----------------------------------------------------------------------
 -- E80 256x8bit multiport RAM
 -- Copyright (C) 2026 Panos Stokas <panos.stokas@hotmail.com>
--- Declares a 256-word RAM array for storage.
--- Loads the machine code from Program.vhd to the RAM on synchronous reset.
--- Reads two adjacent instruction words at PC and PC+1.
+-- Stores 255 words in 8-bit flip flops.
+-- Loads the code from Program.vhd to the RAM on synchronous reset.
+-- Reads instruction words [PC] and [PC+1] using wiring for the latter.
 -- Reads or writes a data word at MemAddr.
 -- Outputs the entire RAM array for LED display per the .MONITOR directive.
 -----------------------------------------------------------------------
@@ -23,20 +23,29 @@ ENTITY RAM IS PORT (
 	RAM        : OUT WORDx256  -- RAM storage (+ LED display)
 ); END;
 ARCHITECTURE a1 OF RAM IS
-	SIGNAL intPC, intMemAddr : NATURAL;
+    SIGNAL intAddr, intPC : NATURAL RANGE 0 TO 255;
+    SIGNAL RAMshift : WORDx256; -- +1 shifted view of RAM
 BEGIN
-	intPC <= int(PC);
-	intMemAddr <= int(MemAddr);
-	Instr1 <= RAM(intPC);
-	Instr2 <= RAM(intPC+1);
-	Mem <= RAM(intMemAddr) WHEN NOT MemWriteEn ELSE x"UU";
-	PROCESS (CLK) BEGIN
-		IF RISING_EDGE(CLK) THEN
-			IF Reset THEN
-				RAM <= Program;
-			ELSIF MemWriteEn THEN
-				RAM(intMemAddr) <= MemNext;
-			END IF;
-		END IF;
-	END PROCESS;
+	-------------------------------------------------------------------
+	-- Input
+	-------------------------------------------------------------------
+    intAddr <= int(MemAddr);
+    DFF_Array: FOR i IN 0 TO 254 GENERATE
+        SIGNAL D : WORD;
+    BEGIN
+		DFF_inst : ENTITY work.BasicDFF PORT MAP(CLK, D, RAM(i));
+		D <=
+			Program(i) WHEN Reset = '1'                      ELSE
+			MemNext    WHEN MemWriteEn = '1' AND i = intAddr ELSE
+			RAM(i);
+    END GENERATE;
+    RAM(255) <= x"UU"; -- DIP input address
+	-------------------------------------------------------------------
+	-- Output
+	-------------------------------------------------------------------
+    Mem <= RAM(intAddr);
+    intPC <= int(PC);
+    Instr1 <= RAM(intPC); -- [PC]
+	RAMshift <= RAM(1 TO 255) & x"UU"; -- RAMshift(i) = RAM(i+1)
+    Instr2 <= RAMshift(intPC); -- [PC+1]
 END;
