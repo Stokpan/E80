@@ -5,7 +5,6 @@
 -- the simulation and the board builds.
 
 local homedir = props['SciteDefaultHome']
-local asmdir = homedir .. '\\Assembler'
 local program_vhd = homedir .. '\\VHDL\\Program.vhd'
 local write_error = 'Error: Cannot write file '
 
@@ -57,7 +56,7 @@ end
 -- Assemble with E80asm and save VHDL output to Program.vhd
 function Assemble()
 	-- Copy the source from the editor to a temp_src file
-	local temp_src = asmdir .. '\\e80asm.' .. os.time() .. '.tmp'
+	local temp_src = homedir .. '\\e80asm.' .. os.time() .. '.tmp'
 	local vhdl_end = '\nOTHERS => "UUUUUUUU");END;'
 	local e80_error = 'Error in line (%d+)'
 	local f = io.open(temp_src, "w")
@@ -68,10 +67,8 @@ function Assemble()
 	-- Run the assembler and capture its output
 	-- E80asm outputs VHDL code to stdout and logs to stderr. Lua does not read
 	-- stderr, so we redirect stderr to stdout (via 2>&1) and split them by the
-	-- ending string of the VHDL output. E80ASM requires the presence of
-	-- template.vhd in the current folder, so we must first change to asmdir.
-	local handle = io.popen('cd "' .. asmdir .. '" && '
-		.. '.\\E80ASM.exe /Q < "' .. temp_src .. '" 2>&1')
+	-- ending string of the VHDL output.
+	local handle = io.popen('.\\E80ASM.exe /Q < "' .. temp_src .. '" 2>&1')
 	local assembler_out = handle:read("*a")
 	handle:close()
 	assembler_out = assembler_out:gsub("%s+$", "") -- chomp output
@@ -85,7 +82,7 @@ function Assemble()
 		log(assembler_out)
 		-- find the error line number
 		local error_line = string.match(assembler_out, e80_error)
-		-- a few messages (eg. template not found) have no error lines
+		-- a few messages (eg. maximum line length) have no "Error in line"
 		if error_line then
 			-- focus on the error line number in the editor
 			editor:GotoLine(tonumber(error_line) - 1)

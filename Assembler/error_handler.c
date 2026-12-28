@@ -48,9 +48,6 @@ void error(enum ErrorCode errorlevel)
 	}
 
 	switch (errorlevel) {
-	case OPEN_TEMPLATE:
-		fprintf(stderr, "Error! Can't open the template file '%s'", TEMPLATE);
-		break;
 	case INSTRUCTION:
 		if (eq(nexttoken(), ":")) {
 			fprintf(stderr, "'%s' is not a valid label.", PREVIOUS);

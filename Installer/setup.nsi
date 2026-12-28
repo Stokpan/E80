@@ -78,10 +78,6 @@ Section "Portable requirements" SecCore
 	SetOutPath "$INSTDIR\ModelSim"
 	File /r "..\ModelSim\*.*"
 
-	SetOutPath "$INSTDIR\Assembler"
-	File "..\Assembler\E80ASM.exe"
-	File "..\Assembler\template.vhd"
-
 	SetOutPath "$INSTDIR\Boards"
 	File /r "..\Boards\*.*"
 
@@ -89,7 +85,9 @@ Section "Portable requirements" SecCore
 	File /r "..\Images\*.*"
 
 	SetOutPath "$INSTDIR"
-	File "..\Assembler\*.e80asm"
+	File "..\Assembler\E80ASM.exe"
+	File /x "syntaxtest.e80asm" "..\Assembler\*.e80asm"
+	File "..\Assembler\*.tim"
 	File "..\LICENSE"
 	File "..\README.md"
 	File "*.txt"
@@ -217,7 +215,6 @@ Section "Uninstall"
 	RMDir /r "$INSTDIR\GHDL"
 	RMDir /r "$INSTDIR\VHDL"
 	RMDir /r "$INSTDIR\ModelSim"
-	RMDir /r "$INSTDIR\Assembler"
 	RMDir /r "$INSTDIR\Boards"
 	RMDir /r "$INSTDIR\Images"
 	Delete "$INSTDIR\*.*"
