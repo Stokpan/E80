@@ -84,16 +84,17 @@ add_v1:
 	JNZ fail				; 3200ps PC=73
 
 ; SUB giving C=1 Z=1 S=0 V=0, then the taken-direction gauntlet.
-; -127-2 overflows to 127, and JNV checks V=1. Then SUB R0,127 checks
-; out for both signed and unsigned.
+; -127-2 overflows to 127; JC is taken with C=1 and Z=0, so it can't be
+; reading Z, and JNV checks V=1. Then SUB R0,127 checks out for both
+; signed and unsigned; its C=1 is checked in flag preservation 2/2.
 	MOV R0, -127			; 3300ps R0=129
 	MOV R1, 2				; 3400ps R1=2
 	SUB R0, R1				; 3500ps R0=127, CZSV=1001
-	JNV fail				; 3600ps PC=81
-	SUB R0, 127				; 3700ps R0=0, CZSV=1100
-	JC sub_c1				; 3800ps PC=87
+	JC sub_c1				; 3600ps PC=83
 	JMP fail				; (skipped)
 sub_c1:
+	JNV fail				; 3700ps PC=85
+	SUB R0, 127				; 3800ps R0=0, CZSV=1100
 	JZ sub_z1				; 3900ps PC=91
 	JMP fail				; (skipped)
 sub_z1:
@@ -133,11 +134,12 @@ sub_v0:
 	XOR R0, 0b01100000		; 5800ps R0=0, Z=1
 	JNZ fail				; 5900ps PC=134
 
-; Flag preservation 2/2 - re-isolate C,V and CMP against the pushed 0x90.
-; A mismatch means AND/OR/XOR/ROR wrongly disturbed C or V.
-	AND FLAGS, 0b10010000	; 6000ps CZSV=1001 (clear all except C and V)
-	POP R5					; 6100ps R5=0x90, SP=255
-	CMP R5, FLAGS			; 6200ps CZSV=1100
+; Flag preservation 2/2 - AND the pushed C,V with the live ones and CMP
+; against 0x90. A mismatch means AND/OR/XOR/ROR wrongly disturbed C or V,
+; or SUB R0,127 did not set C.
+	POP R5					; 6000ps R5=0x90, SP=255
+	AND R5, FLAGS			; 6100ps R5=0x90, CZSV=1011
+	CMP R5, 0b10010000		; 6200ps CZSV=1100
 	JNZ fail				; 6300ps PC=141
 
 ; LSHIFT/RSHIFT - the E80-specific flag rules: C takes the shifted-out
@@ -162,12 +164,13 @@ sub_v0:
 
 ; CMP and BIT set flags but must NOT write the register (DiscardResult).
 ; After each, R0 is re-compared to its original value to prove it survived.
-; CMP R0,100 also gives S=1, and JNS checks it (the not-taken JNS).
+; CMP R0,100 also gives S=1, and JNS checks it (the not-taken JNS). Its
+; C=0 is checked after BIT sets Z=1, so a JC reading Z would jump.
 	MOV R0, 50				; 8000ps R0=50
 	CMP R0, 100				; 8100ps CZSV=0010
-	JC fail					; 8200ps PC=175
-	JNS fail				; 8300ps PC=177
-	BIT R0, 0x80			; 8400ps CZSV=0100	(C=0 from CMP)
+	JNS fail				; 8200ps PC=175
+	BIT R0, 0x80			; 8300ps CZSV=0100	(C=0 from CMP)
+	JC fail					; 8400ps PC=179
 	JNZ fail				; 8500ps PC=181
 	CMP R0, 50				; 8600ps CZSV=1100
 	JNZ fail				; 8700ps PC=185

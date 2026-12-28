@@ -324,8 +324,8 @@ Digital_Bus
           Edge:               3400000.0 75
           Edge:               3500000.0 77
           Edge:               3600000.0 79
-          Edge:               3700000.0 81
-          Edge:               3800000.0 83
+          Edge:               3700000.0 83
+          Edge:               3800000.0 85
           Edge:               3900000.0 87
           Edge:               4000000.0 91
           Edge:               4100000.0 95
@@ -348,7 +348,7 @@ Digital_Bus
           Edge:               5800000.0 130
           Edge:               5900000.0 132
           Edge:               6000000.0 134
-          Edge:               6100000.0 136
+          Edge:               6100000.0 135
           Edge:               6200000.0 137
           Edge:               6300000.0 139
           Edge:               6400000.0 141
@@ -462,9 +462,9 @@ Digital_Bus
           Edge:               3300000.0 10
           Edge:               3400000.0 11
           Edge:               3500000.0 38
-          Edge:               3600000.0 0B
-          Edge:               3700000.0 30
-          Edge:               3800000.0 04
+          Edge:               3600000.0 04
+          Edge:               3700000.0 0B
+          Edge:               3800000.0 30
           Edge:               3900000.0 06
           Edge:               4000000.0 09
           Edge:               4100000.0 0B
@@ -486,9 +486,9 @@ Digital_Bus
           Edge:               5700000.0 78
           Edge:               5800000.0 60
           Edge:               5900000.0 07
-          Edge:               6000000.0 46
-          Edge:               6100000.0 F5
-          Edge:               6200000.0 B8
+          Edge:               6000000.0 F5
+          Edge:               6100000.0 48
+          Edge:               6200000.0 B5
           Edge:               6300000.0 07
           Edge:               6400000.0 10
           Edge:               6500000.0 A0
@@ -508,9 +508,9 @@ Digital_Bus
           Edge:               7900000.0 0B
           Edge:               8000000.0 10
           Edge:               8100000.0 B0
-          Edge:               8200000.0 04
-          Edge:               8300000.0 09
-          Edge:               8400000.0 C0
+          Edge:               8200000.0 09
+          Edge:               8300000.0 C0
+          Edge:               8400000.0 04
           Edge:               8500000.0 07
           Edge:               8600000.0 B0
           Edge:               8700000.0 07
@@ -597,9 +597,9 @@ Digital_Bus
           Edge:               3300000.0 81
           Edge:               3400000.0 02
           Edge:               3500000.0 01
-          Edge:               3600000.0 F0
-          Edge:               3700000.0 7F
-          Edge:               3800000.0 57
+          Edge:               3600000.0 53
+          Edge:               3700000.0 F0
+          Edge:               3800000.0 7F
           Edge:               3900000.0 5B
           Edge:               4000000.0 5F
           Edge:               4100000.0 63
@@ -621,9 +621,9 @@ Digital_Bus
           Edge:               5700000.0 00
           Edge:               5800000.0 60
           Edge:               5900000.0 F0
-          Edge:               6000000.0 90
-          Edge:               6100000.0 B8
-          Edge:               6200000.0 56
+          Edge:               6000000.0 48
+          Edge:               6100000.0 56
+          Edge:               6200000.0 90
           Edge:               6300000.0 F0
           Edge:               6400000.0 40
           Edge:               6500000.0 04
@@ -640,8 +640,8 @@ Digital_Bus
           Edge:               8000000.0 32
           Edge:               8100000.0 64
           Edge:               8200000.0 F0
-          Edge:               8400000.0 80
-          Edge:               8500000.0 F0
+          Edge:               8300000.0 80
+          Edge:               8400000.0 F0
           Edge:               8600000.0 32
           Edge:               8700000.0 F0
           Edge:               8800000.0 FF
@@ -723,17 +723,17 @@ Digital_Signal
           Edge:               2400000.0 0
           Edge:               3200000.0 1
           Edge:               3600000.0 0
-          Edge:               3800000.0 1
+          Edge:               3900000.0 1
           Edge:               4400000.0 0
           Edge:               5400000.0 1
           Edge:               5700000.0 0
           Edge:               5900000.0 1
-          Edge:               6100000.0 0
+          Edge:               6200000.0 0
           Edge:               6300000.0 1
           Edge:               6600000.0 0
           Edge:               7400000.0 1
           Edge:               7800000.0 0
-          Edge:               8500000.0 1
+          Edge:               8400000.0 1
           Edge:               9000000.0 0
           Edge:               9200000.0 1
           Edge:               10800000.0 0
@@ -744,7 +744,7 @@ Digital_Signal
      Space_Above:       24
      Name:              Sign
      Start_State:       U
-     Number_Edges:      13
+     Number_Edges:      15
      Rise_Time:         0.2
      Fall_Time:         0.2
           Edge:               500000.0 0
@@ -756,10 +756,12 @@ Digital_Signal
           Edge:               4900000.0 0
           Edge:               5000000.0 1
           Edge:               5200000.0 0
+          Edge:               6200000.0 1
+          Edge:               6300000.0 0
           Edge:               6600000.0 1
           Edge:               7400000.0 0
           Edge:               8200000.0 1
-          Edge:               8500000.0 0
+          Edge:               8400000.0 0
 Digital_Signal
      Position:          8
      Height:            24
@@ -773,7 +775,7 @@ Digital_Signal
           Edge:               2500000.0 1
           Edge:               3200000.0 0
           Edge:               3600000.0 1
-          Edge:               3800000.0 0
+          Edge:               3900000.0 0
           Edge:               4300000.0 1
           Edge:               6300000.0 0
           Edge:               6600000.0 1
@@ -807,7 +809,7 @@ Digital_Bus
           Edge:               2600000.0 0
           Edge:               3400000.0 129
           Edge:               3600000.0 127
-          Edge:               3800000.0 0
+          Edge:               3900000.0 0
           Edge:               4600000.0 131
           Edge:               4800000.0 175
           Edge:               4900000.0 35
@@ -904,7 +906,7 @@ Digital_Bus
      Number_Edges:      3
      Rise_Time:         0.2
      Fall_Time:         0.2
-          Edge:               6200000.0 144
+          Edge:               6100000.0 144
           Edge:               9900000.0 34
           Edge:               12900000.0 165
 Digital_Bus
@@ -919,7 +921,7 @@ Digital_Bus
      Fall_Time:         0.2
           Edge:               100000.0 255
           Edge:               4500000.0 254
-          Edge:               6200000.0 255
+          Edge:               6100000.0 255
           Edge:               9600000.0 254
           Edge:               9700000.0 253
           Edge:               9800000.0 254
