@@ -1,5 +1,5 @@
 .TITLE "E80 \"syntax\" stress test"
-; F7 must reproduce the reference syntaxtest.vhd; F5 must run to the HLT.
+; F7 must reproduce the reference syntaxtest.vhdl; F5 must run to the HLT.
 
 ; unicode comments ⟨⊨∉⊆⌈∅⌉⌊⌋∀∪∃→⇒↔⇔≡∪∩∧∨𝜖𝒪𝒞𝒳𝒟⟩
 

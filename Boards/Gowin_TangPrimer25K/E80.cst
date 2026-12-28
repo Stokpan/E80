@@ -23,7 +23,7 @@
 # Pin Assignments #
 ###################
 
-# Onboard 50 MHz crystal oscillator (frequency specified at Board.vhd).
+# Onboard 50 MHz crystal oscillator (frequency specified at Board.vhdl).
 IO_LOC "BoardCLK" E2;
 
 # Control buttons and 8-bit DIP switch input

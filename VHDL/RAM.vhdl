@@ -2,7 +2,7 @@
 -- E80 256x8bit multiport RAM
 -- Copyright (C) 2026 Panos Stokas <panos.stokas@hotmail.com>
 -- Stores 255 words in 8-bit flip flops.
--- Loads the code from Program.vhd to the RAM on synchronous reset.
+-- Loads the code from Program.vhdl to the RAM on synchronous reset.
 -- Reads instruction words [PC] and [PC+1] using wiring for the latter.
 -- Reads or writes a data word at MemAddr.
 -- Outputs the entire RAM array for LED display per the .MONITOR directive.

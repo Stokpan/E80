@@ -51,7 +51,7 @@
 # Pin Assignments #
 ###################
 
-# Onboard 10MHz crystal oscillator (frequency is specified at Board.vhd)
+# Onboard 10MHz crystal oscillator (frequency is specified at Board.vhdl)
 NET "BoardCLK" Loc = "IO_SB_A8";
 
 # Control buttons and 8-bit DIP switch input

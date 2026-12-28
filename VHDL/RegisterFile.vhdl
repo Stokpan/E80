@@ -4,7 +4,7 @@
 -- Reads A_reg, B_reg, and Flags; writes to A_reg and W_reg. Reset is
 -- synchronous (to ensure a full first cycle) and initializes only the SP and
 -- the Halt flag.
--- The Register File (R WORDx8 array) is passed to Interface.vhd for display
+-- The Register File (R WORDx8) is passed to Interface.vhdl for display
 -- and should *not* be accessible by the CPU.
 -- R0-R5: General-purpose registers, R6: Flags register, R7: Stack pointer
 -----------------------------------------------------------------------

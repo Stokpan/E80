@@ -23,7 +23,7 @@
 * **Execution Controls**: Seven speed levels (0 Hz-4 kHz), pause with step execution, reset
 * **Display**: The CPU state, stack area, and a configurable block of 8 words
 * **Assembly Syntax**: Hybrid of ARM (flexible 2nd operand), x86, and textbook pseudocode
-* **Assembler**: ISO C99, standard streams only; emits an annotated Program.vhd
+* **Assembler**: ISO C99, standard streams only; emits an annotated Program.vhdl
 * **Toolchain**: Sc1 editor with one-click assembly and simulation on GHDL/GTKWave (and ModelSim if available)
 * **Board Presets**: Sipeed Tang Primer 25K (Gowin), generic Cyclone IV (Quartus), Olimex GateMateA1 (OSS CAD Suite), each with a step-by-step guide
 * **Verification**: ISA suite (76 checks), Fibonacci with Dijkstra's recursive method, the LC-3 textbook maze
@@ -39,7 +39,7 @@ PC       : Program counter, initialized to 0 on reset
 SP       : Register R7, initialized to 255 on reset
            --SP Decrease SP by 1, and then read it
            SP++ Read SP, and then increase it by 1
-Flags    : Register R6 = [CZSV---H] (see ALU.vhd)
+Flags    : Register R6 = [CZSV---H] (see ALU.vhdl)
            C = Carry out (unsigned arithmetic) or shifted-out bit
            Z = Zero, set to 1 when result is 0
            S = Sign, set to the most significant bit of the result
@@ -91,7 +91,7 @@ Flags    : Register R6 = [CZSV---H] (see ALU.vhd)
 +----+-------------------+-------+---------------+-----------------------+-------+
 ```
 **Notes**
-* As seen on the hex column, instructions are formatted in nibbles. The first nibble corresponds to its ALU operation (see `ALU.vhd`).
+* As seen on the hex column, instructions are formatted in nibbles. The first nibble corresponds to its ALU operation (see `ALU.vhdl`).
 * Flags are set by the ALU result on the first argument; explicit modification of the FLAGS register takes precedence over normal flag changes, eg. `OR FLAGS, 0b01000000` sets Z=1 although the result is non-zero.
 * `HLT` freezes the PC in the current cycle, unlike normal instructions that apply on the next cycle.
 * `ROR R1,R2` rotates R1 to the right by R2 bits. This is equivalent to left rotation by 8-R2 bits.
@@ -132,7 +132,7 @@ op2    : Reg or val (flexible 2nd operand)
 +----------------------+----------------------------------------------------+
 | Directive            | Description                                        |
 +----------------------+----------------------------------------------------+
-| .TITLE "string"      | Set the title for the Program.vhd output           |
+| .TITLE "string"      | Set the title for the Program.vhdl output          |
 | .LABEL label number  | Assign number to label                             |
 | .DATA label csv      | Assign the csv's address to label                  |
 | .SIMDIP number       | Set the DIP switch input (simulation only)         |
@@ -214,7 +214,7 @@ Hit F5. The editor will automatically assemble the code into a VHDL-based format
 
 You can make changes in the assembly source, and press F5 again; the previous GTKWave window will be automatically closed and replaced by the new one.
 
-You can also hit F7 to view the generated Program.vhd file, without simulation:
+You can also hit F7 to view the generated Program.vhdl file, without simulation:
 <br>
 <br><img src="Images/Simulation/Sc1VHDL.png">
 <br>_VHDL output, formatted according to instruction size, and annotated by the assembler._
@@ -240,7 +240,7 @@ Step-by-step instructions and settings are provided for the following boards (an
 
 _The photos showcase the completed execution of `hello.e80asm`; Quartus and Gowin initialize undefined spaces to zero but Yosys does not. This is a desirable trait for the educational purposes of this project._
 
-The design is complemented by an Interface unit which requires a clock input with its frequency (2 MHz minimum) specified in `Boards\*\Board.vhd`. This generates an array of clocks from 0 to 4 kHz, one of which is selected by the user to drive the CPU.
+The design is complemented by an Interface unit which requires a clock input with its frequency (2 MHz minimum) specified in `Boards\*\Board.vhdl`. This generates an array of clocks from 0 to 4 kHz, one of which is selected by the user to drive the CPU.
 
 User input is provided by an 8-bit DIP switch. Reset, pause, and speed throttling are provided by four buttons; a 5-way joystick provides more than enough buttons. All input pins must be active-high with 10kΩ pull-down resistors.
 
@@ -256,7 +256,7 @@ Output is provided by a 4x8x8 LED module driven by four daisy-chained MAX7219 ch
     * Speed level 5: ~15 Hz
     * Speed level 6: 4 kHz
 * **Pause button:** Gates clock to low while pressed. When speed level is set to 0, releasing pause will trigger a rising edge thereby allowing for step execution.
-* **Reset button:** Re-uploads Program.vhd to the RAM, resets the Program Counter to 0 and the Stack Pointer to 255, and clears the Halt flag.
+* **Reset button:** Re-uploads Program.vhdl to the RAM, resets the Program Counter to 0 and the Stack Pointer to 255, and clears the Halt flag.
 * **Matrix 1:**
     * Row 1: **Speed level** (one-hot encoded on first seven LEDs), **Clock** (rightmost LED)
     * Row 2: 00000000

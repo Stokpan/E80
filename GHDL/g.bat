@@ -25,7 +25,7 @@ REM Use the GHDL folder as the working directory
 cd %~dp0
 
 REM Import and parsing all files in GHDL
-ghdl -i --std=08 ..\VHDL\*.vhd
+ghdl -i --std=08 ..\VHDL\*.vhdl
 if %errorlevel% NEQ 0 goto :end
 
 REM Make the design with %top% as top unit in GHDL

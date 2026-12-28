@@ -11,7 +11,7 @@ quit -sim
 project open e80.mpf
 .main clear
 
-# Compile all files & simulate the top unit (sim.vhd)
+# Compile all files & simulate the top unit (sim.vhdl)
 project compileall
 vsim -quiet work.sim
 

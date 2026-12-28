@@ -50,7 +50,7 @@
 # Pin Assignments #
 ###################
 
-# Onboard 50 MHz crystal oscillator (frequency specified at Board.vhd)
+# Onboard 50 MHz crystal oscillator (frequency specified at Board.vhdl)
 set_location_assignment PIN_24 -to BoardCLK
 
 # Control buttons and 8-bit DIP switch input
@@ -82,7 +82,7 @@ set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to MAX7219DIN
 ###############################
 
 set_global_assignment -name SDC_FILE E80.sdc
-set_global_assignment -name VHDL_FILE E80Quartus.vhd
+set_global_assignment -name VHDL_FILE E80Quartus.vhdl
 set_global_assignment -name TOP_LEVEL_ENTITY Interface
 
 ################

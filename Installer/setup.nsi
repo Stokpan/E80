@@ -20,7 +20,6 @@ AllowSkipFiles off ; don't ignore files that can't be written
 
 ; Interface Settings
 !define MUI_ICON "e80icon.ico"
-!define MUI_UNICON "e80icon.ico"
 !define MUI_WELCOMEPAGE_TITLE "Welcome to the E80 Toolchain ${APP_VERSION} Setup"
 !define MUI_WELCOMEPAGE_TEXT "This portable installation includes all requirements for writing and simulating E80 Assembly programs, and for modifying the CPU itself.$\r$\n$\r$\nIt also includes presets and compilation scripts for three FPGA boards, as described in the User's Guide.$\r$\n$\r$\nClick Next to continue."
 !define MUI_DIRECTORYPAGE_TEXT_TOP "If you intend to use FPGA tools or ModelSim, do not include spaces or non-ASCII characters in the installation path."
@@ -71,7 +70,7 @@ Section "Portable requirements" SecCore
 	File /r "..\GHDL\*.*"
 
 	SetOutPath "$INSTDIR\VHDL"
-	; Clean the VHDL folder from old versions (FA8.vhd etc) which can break the GateMate synthesis batch
+	; Clean the VHDL folder from old versions which can break the GateMate synthesis batch
 	RMDir /r "$INSTDIR\VHDL"
 	File /r "..\VHDL\*.*"
 
@@ -117,7 +116,7 @@ Section "Portable requirements" SecCore
 	; Start Menu Shortcuts
 	CreateDirectory "$SMPROGRAMS\E80 Toolchain"
 	CreateShortcut "$SMPROGRAMS\E80 Toolchain\E80 Editor.lnk" "$INSTDIR\Sc1.exe" "" "$INSTDIR\e80icon.ico"
-	CreateShortcut "$SMPROGRAMS\E80 Toolchain\E80 GateMate Synthesis Batch.lnk" "$INSTDIR\Boards\Yosys_GateMateA1\synth.bat" "" "$INSTDIR\e80icon.ico"
+	CreateShortcut "$SMPROGRAMS\E80 Toolchain\E80 GateMate Synthesis Batch.lnk" "$INSTDIR\Boards\Yosys_GateMateA1\synth.bat"
 	CreateShortcut "$SMPROGRAMS\E80 Toolchain\E80 Toolchain Uninstall.lnk" "$INSTDIR\Uninstall.exe"
 SectionEnd
 

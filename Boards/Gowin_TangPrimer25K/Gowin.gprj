@@ -5,17 +5,17 @@
     <Version>5</Version>
     <Device name="GW5A-25A" pn="GW5A-LV25MG121NC1/I0">gw5a25a-002</Device>
     <FileList>
-        <File path="Board.vhd" type="file.vhdl" enable="1"/>
-        <File path="../../VHDL/Interface.vhd" type="file.vhdl" enable="1"/>
-        <File path="../../VHDL/Support.vhd" type="file.vhdl" enable="1"/>
-        <File path="../../VHDL/Computer.vhd" type="file.vhdl" enable="1"/>
-        <File path="../../VHDL/RAM.vhd" type="file.vhdl" enable="1"/>
-        <File path="../../VHDL/Program.vhd" type="file.vhdl" enable="1"/>
-        <File path="../../VHDL/CPU.vhd" type="file.vhdl" enable="1"/>
-        <File path="../../VHDL/RegisterFile.vhd" type="file.vhdl" enable="1"/>
-        <File path="../../VHDL/BasicDFF.vhd" type="file.vhdl" enable="1"/>
-        <File path="../../VHDL/ALU.vhd" type="file.vhdl" enable="1"/>
-        <File path="../../VHDL/Adder.vhd" type="file.vhdl" enable="1"/>
+        <File path="Board.vhdl" type="file.vhdl" enable="1"/>
+        <File path="../../VHDL/Interface.vhdl" type="file.vhdl" enable="1"/>
+        <File path="../../VHDL/Support.vhdl" type="file.vhdl" enable="1"/>
+        <File path="../../VHDL/Computer.vhdl" type="file.vhdl" enable="1"/>
+        <File path="../../VHDL/RAM.vhdl" type="file.vhdl" enable="1"/>
+        <File path="../../VHDL/Program.vhdl" type="file.vhdl" enable="1"/>
+        <File path="../../VHDL/CPU.vhdl" type="file.vhdl" enable="1"/>
+        <File path="../../VHDL/RegisterFile.vhdl" type="file.vhdl" enable="1"/>
+        <File path="../../VHDL/BasicDFF.vhdl" type="file.vhdl" enable="1"/>
+        <File path="../../VHDL/ALU.vhdl" type="file.vhdl" enable="1"/>
+        <File path="../../VHDL/Adder.vhdl" type="file.vhdl" enable="1"/>
         <File path="E80.cst" type="file.cst" enable="1"/>
         <File path="E80.sdc" type="file.sdc" enable="1"/>
     </FileList>

@@ -4,7 +4,7 @@ REM E80 GateMate Synthesis Batch
 REM Copyright (C) 2026 Panos Stokas <panos.stokas@hotmail.com>
 REM Runs all necessary tools from the OSS CAD Suite with the necessary
 REM configuration options to drive the build of the E80 VHDL design (including
-REM the user's assembled Program.vhd) to the board.
+REM the user's assembled Program.vhdl) to the board.
 REM -----------------------------------------------------------------------
 
 title E80 GateMate Synthesis Batch
@@ -93,7 +93,7 @@ cd TempOutput
 
 echo 1. Elaboration (ghdl)
 set log=ghdl.log
-set command=ghdl -i --std=08 ..\..\..\VHDL\*.vhd ..\Board.vhd
+set command=ghdl -i --std=08 ..\..\..\VHDL\*.vhdl ..\Board.vhdl
 copy NUL %log% > NUL
 echo -------------------------------------------------------------------------- >> %log%
 echo %time% -- %command% >> %log%

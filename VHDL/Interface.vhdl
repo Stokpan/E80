@@ -7,7 +7,7 @@
 -----------------------------------------------------------------------
 -- The Clock Generator converts the input clock (BoardCLK) to an array
 -- (GenCLK) of eight clocks between 0 Hz and 1 MHz. It requires the
--- BoardCLK's frequency (BoardCLK_MHz) from the \Boards\*\Board.vhd file.
+-- BoardCLK's frequency (BoardCLK_MHz) from Boards\*\Board.vhdl.
 -----------------------------------------------------------------------
 LIBRARY ieee;
 USE ieee.std_logic_1164.ALL, ieee.numeric_std.ALL, work.board.ALL;
@@ -159,7 +159,7 @@ END;
 LIBRARY ieee;
 USE ieee.std_logic_1164.ALL, work.support.ALL, work.program.ALL;
 ENTITY Interface IS PORT (
-	BoardCLK    : IN STD_LOGIC;  -- board clock (frequency in Board.vhd)
+	BoardCLK    : IN STD_LOGIC;  -- board clock (frequency in Board.vhdl)
 	ResetButton : IN STD_LOGIC;  -- resets the PC, SP, Halt, and Program data
 	PauseButton : IN STD_LOGIC;  -- sets the clock to low while held down
 	LeftButton  : IN STD_LOGIC;  -- decreases speed level down to 0 (0 Hz)
