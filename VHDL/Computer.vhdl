@@ -12,18 +12,20 @@ ENTITY Computer IS PORT (
 	CLK      : IN STD_LOGIC;
 	Reset    : IN STD_LOGIC; -- resets the PC, SP, Halt, and Program data
 	DIPinput : IN WORD;      -- 8-bit DIP switch user input
-	PC       : OUT WORD;     -- program counter (+ LED display)
-	R        : OUT WORDx8;   -- register file (LED display)
-	RAM      : OUT WORDx256  -- RAM contents (LED display)
+	-- Interconnect and display ports
+	PC       : BUFFER WORD;  -- program counter
+	Instr1   : BUFFER WORD;  -- instruction part 1 / [PC]
+	Instr2   : BUFFER WORD;  -- instruction part 2 / [PC+1]
+	-- Display-only ports
+	R        : OUT WORDx8;   -- register file
+	RAM      : OUT WORDx256  -- RAM contents
 ); END;
 ARCHITECTURE a1 OF Computer IS
-	SIGNAL Instr1 : WORD;          -- instruction part 1 / [PC]
-	SIGNAL Instr2 : WORD;          -- instruction part 2 / [PC+1]
-	SIGNAL MemAddr : WORD;         -- memory address to be read or written
-	SIGNAL Mem : WORD;             -- current value at MemAddr
-	SIGNAL MemNext : WORD;         -- next cycle value at MemAddr
+	SIGNAL MemAddr : WORD; -- memory address to be read or written
+	SIGNAL Mem : WORD; -- current value at MemAddr
+	SIGNAL MemNext : WORD; -- next cycle value at MemAddr
 	SIGNAL MemWriteEn : STD_LOGIC; -- write enable for MemAddr
-	SIGNAL Data : WORD;            -- Mem if MemAddr<0xFF, else DIP input
+	SIGNAL Data : WORD; -- Mem if MemAddr<0xFF, else DIP input
 BEGIN
 	RAM_inst : ENTITY work.RAM PORT MAP (
 		CLK,
